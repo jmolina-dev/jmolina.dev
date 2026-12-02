@@ -90,10 +90,12 @@
         <div class="max-w-maxwidth mx-auto px-6 h-16 flex justify-between items-center">
             <a href="#hero" class="font-serif text-xl font-bold text-gradient-primary">jmolina.dev</a>
 
-            <nav class="hidden md:flex items-center gap-8">
+            <nav class="hidden md:flex items-center gap-7">
+                <a href="#servicios"
+                    class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Servicios</a>
                 <a href="#habilidades"
                     class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Stack
-                    Técnico</a>
+                    técnico</a>
                 <a href="#trayectoria"
                     class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Trayectoria</a>
                 <a href="#blog"
@@ -131,9 +133,11 @@
                     </button>
                 </div>
                 <nav class="flex flex-col gap-6">
+                    <a href="#servicios"
+                        class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-primary">Servicios</a>
                     <a href="#habilidades"
                         class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-primary">Stack
-                        Técnico</a>
+                        técnico</a>
                     <a href="#trayectoria"
                         class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-primary">Trayectoria</a>
                     <a href="#blog"
@@ -167,31 +171,26 @@
             class="py-12 md:py-16 max-w-maxwidth mx-auto px-6 min-h-[70vh] md:min-h-[75vh] flex items-center">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
                 <div class="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
-                    <span
-                        class="px-4 py-1.5 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 font-semibold text-xs uppercase tracking-wider mb-6 inline-flex items-center gap-2 select-none">
-                        <span class="w-2 h-2 rounded-full bg-teal-500 pulse-active"></span>
-                        Disponible
-                    </span>
                     <h1 class="font-serif text-5xl md:text-6xl xl:text-7xl font-bold leading-tight tracking-tight mb-6">
                         Hola, soy <span class="text-gradient-primary">Juanjo Molina</span>
                         <span
                             class="block text-xl md:text-2xl lg:text-3xl text-slate-600 dark:text-slate-400 font-sans font-medium mt-4">Ingeniero
-                            DevOps, SRE y Sistemas Linux</span>
+                            DevOps, SRE y sistemas Linux</span>
                     </h1>
                     <p class="font-sans text-lg text-slate-700 dark:text-slate-300 mb-10 leading-relaxed max-w-xl">
-                        Cuento con más de 7 años de experiencia en el sector,
-                        compaginando el diseño de infraestructuras en la nube y flujos CI/CD automatizados con la
-                        <strong class="text-slate-800 dark:text-slate-200">mentoría y docencia técnica</strong>
-                        presencial y online para equipos y profesionales.
+                        Más de 7 años trabajando con Linux, contenedores y nube pública. Compagino la consultoría técnica
+                        (auditorías, simplificación de infraestructuras y recorte de costes cloud) con la
+                        <strong class="text-slate-800 dark:text-slate-200">formación práctica y mentoría</strong>
+                        para equipos y profesionales.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
                         <a href="#contacto"
                             class="px-8 py-4 bg-teal-600 text-white font-semibold rounded-xl hover:bg-teal-500 shadow-lg shadow-teal-500/20 dark:shadow-teal-900/30 transition-all text-center">
                             Trabajemos juntos
                         </a>
-                        <a href="#blog"
+                        <a href="#servicios"
                             class="px-8 py-4 bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold rounded-xl hover:brightness-105 transition-all text-center">
-                            Leer mi Blog
+                            Ver servicios
                         </a>
                     </div>
                 </div>
@@ -210,12 +209,98 @@
             </div>
         </section>
 
+        <section id="servicios"
+            class="py-24 max-w-maxwidth mx-auto px-6 border-t border-slate-200/50 dark:border-slate-800/50">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold mb-4">En qué puedo ayudarte</h2>
+                <p class="text-slate-700 dark:text-slate-300 max-w-2xl mx-auto">Trabajo directamente con empresas y
+                    desarrolladores que necesitan poner orden en sus servidores, reducir costes en la nube y ganar
+                    autonomía sin depender de terceros.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div
+                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-8 rounded-2xl glow-card flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500">
+                                <span class="material-symbols-outlined text-3xl">cloud_done</span>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-200">
+                                    Auditoría y simplificación</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Cloud, Linux y costes</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
+                            Revisión de infraestructuras heredadas en GCP y Linux: cierro accesos innecesarios,
+                            automatizo copias de seguridad probadas, ajusto alertas y recorto gasto mensual sin frenar
+                            tu operativa.
+                        </p>
+                    </div>
+                    <p class="text-xs font-semibold text-teal-600 dark:text-teal-400 pt-4 border-t border-slate-200/40 dark:border-slate-800/60">
+                        GCP · Docker Compose · Backups · Ahorro cloud
+                    </p>
+                </div>
+
+                <div
+                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-8 rounded-2xl glow-card flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500">
+                                <span class="material-symbols-outlined text-3xl">co_present</span>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-200">
+                                    Formación y mentoría</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Equipos y particulares</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
+                            Sesiones prácticas online sobre vuestra propia infraestructura real (o laboratorios guiados)
+                            de Linux, Docker, redes y cloud, siempre acompañadas de manuales claros y listos para el día
+                            a día.
+                        </p>
+                    </div>
+                    <p class="text-xs font-semibold text-teal-600 dark:text-teal-400 pt-4 border-t border-slate-200/40 dark:border-slate-800/60">
+                        Formación a empresas · Mentoría 1 a 1 · Documentación
+                    </p>
+                </div>
+
+                <div
+                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-8 rounded-2xl glow-card flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500">
+                                <span class="material-symbols-outlined text-3xl">hub</span>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-200">
+                                    Kubernetes y automatización</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">DevOps y SRE</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
+                            Para equipos que sí necesitan escalar: diseño de pipelines CI/CD, infraestructura como código
+                            con Terraform, clústeres Kubernetes en nube o bare-metal (k0s, Cilium) y observabilidad.
+                        </p>
+                    </div>
+                    <p class="text-xs font-semibold text-teal-600 dark:text-teal-400 pt-4 border-t border-slate-200/40 dark:border-slate-800/60">
+                        Kubernetes · Terraform · GitHub Actions · Grafana
+                    </p>
+                </div>
+            </div>
+        </section>
+
         <section id="habilidades"
             class="py-24 max-w-maxwidth mx-auto px-6 border-t border-slate-200/50 dark:border-slate-800/50">
             <div class="text-center mb-16">
                 <h2 class="font-serif text-3xl md:text-4xl font-bold mb-4">Habilidades y stack técnico</h2>
-                <p class="text-slate-700 dark:text-slate-300 max-w-xl mx-auto">Tecnologías y herramientas que domino en
-                    el día a día para diseñar y construir software robusto.</p>
+                <p class="text-slate-700 dark:text-slate-300 max-w-xl mx-auto">Tecnologías y herramientas con las que
+                    trabajo en el día a día en servidores, nube y automatización.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -230,13 +315,12 @@
                             <div>
                                 <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-200">
                                     Automatización e IaC</h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">Infraestructura declarativa</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Infraestructura y despliegues</p>
                             </div>
                         </div>
                         <p class="text-sm text-slate-700 dark:text-slate-300 mb-8 leading-relaxed">
-                            Provisión inmutable de recursos multi-región y ciclo de vida de infraestructura codificada.
-                            Diseños modulares reutilizables para evitar duplicidad y garantizar reproducibilidad
-                            absoluta.
+                            Aprovisionamiento de infraestructura como código y pipelines CI/CD automatizados. Módulos
+                            claros y mantenibles para replicar entornos sin pasos manuales ni sorpresas.
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-2">
@@ -271,8 +355,8 @@
                             </div>
                         </div>
                         <p class="text-sm text-slate-700 dark:text-slate-300 mb-8 leading-relaxed">
-                            Gestión de clústeres Kubernetes bare-metal e híbridos. Configuración avanzada de políticas
-                            de red de mínimo privilegio y enrutamiento directo con Cilium eBPF a nivel de socket.
+                            Gestión de clústeres Kubernetes en nube y bare-metal, contenedores Docker y Podman,
+                            políticas de red y enrutamiento con Cilium eBPF.
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-2">
@@ -309,8 +393,9 @@
                             </div>
                         </div>
                         <p class="text-sm text-slate-700 dark:text-slate-300 mb-8 leading-relaxed">
-                            Desarrollo backend altamente concurrente y optimizado. Diseño de stacks de monitorización
-                            centralizados LGPM correlacionando trazas de logs y métricas clave para reducir el MTTD.
+                            Desarrollo de utilidades y servicios en Go y Python, y despliegue de stacks de
+                            monitorización y logs (Prometheus, Grafana, Loki) para detectar fallos antes que los
+                            usuarios.
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-2">
@@ -392,12 +477,10 @@
             class="py-24 max-w-maxwidth mx-auto px-6 border-t border-slate-200/50 dark:border-slate-800/50 bg-slate-50/50 dark:bg-slate-950/20">
             <div class="text-center mb-16">
                 <span
-                    class="px-4 py-1.5 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 font-semibold text-xs uppercase tracking-wider mb-4 inline-block">Mi
-                    Evolución</span>
-                <h2 class="font-serif text-3xl md:text-4xl font-bold mb-4">Trayectoria y evolución profesional</h2>
+                    class="px-4 py-1.5 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 font-semibold text-xs uppercase tracking-wider mb-4 inline-block">Trayectoria</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold mb-4">Trayectoria profesional</h2>
                 <p class="text-slate-700 dark:text-slate-300 max-w-xl mx-auto">Desde la administración de servidores
-                    físicos locales hasta el diseño de arquitecturas cloud
-                    modernas y la mentoría IT.</p>
+                    físicos locales hasta arquitecturas cloud, Kubernetes y formación técnica.</p>
             </div>
             <div class="relative max-w-3xl mx-auto flex flex-col">
                 <div class="timeline-item relative pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-16 mb-16">
@@ -421,15 +504,13 @@
                             class="inline-block md:hidden px-3 py-1 bg-teal-500/10 text-teal-600 dark:text-teal-400 font-bold text-xs rounded-full uppercase mb-3">2025
                             - Presente</span>
                         <h3 class="font-serif text-xl md:text-2xl font-bold text-slate-800 dark:text-slate-200 mb-1">
-                            Consultor IT y Trainer</h3>
+                            Consultor DevOps y formador</h3>
                         <h4 class="md:hidden font-sans text-sm font-semibold text-teal-600 dark:text-teal-400 mb-3">
                             Remoto</h4>
                         <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm">
-                            Compagino mi actividad como consultor de infraestructuras complejas con mi vocación por la
-                            formación técnica. Asesoro a empresas en el diseño de flujos GitOps automatizados y
-                            robustecimiento de seguridad en clústeres Kubernetes, mientras dicto mentorías
-                            personalizadas de Linux, redes y DevOps, diseñando laboratorios prácticos e interactivos
-                            para acelerar el aprendizaje.
+                            Trabajo por cuenta propia ayudando a empresas con auditorías de infraestructura, recorte de
+                            costes cloud, copias de seguridad y automatización en GCP, Linux y Kubernetes, además de
+                            impartir formación práctica a medida y mentorías 1 a 1.
                         </p>
                     </div>
                 </div>
@@ -439,7 +520,7 @@
                         <span
                             class="px-3 py-1 bg-teal-500/10 text-teal-600 dark:text-teal-400 font-bold text-xs rounded-full uppercase">2021
                             - 2024</span>
-                        <h4 class="font-serif text-xl font-bold mt-3 text-slate-800 dark:text-slate-200">Consolidación
+                        <h4 class="font-serif text-xl font-bold mt-3 text-slate-800 dark:text-slate-200">Etapa senior
                         </h4>
                         <p class="text-sm text-slate-600 dark:text-slate-400">Madrid / Remoto</p>
                     </div>
@@ -459,11 +540,9 @@
                         <h4 class="md:hidden font-sans text-sm font-semibold text-teal-600 dark:text-teal-400 mb-3">
                             Madrid / Remoto</h4>
                         <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm">
-                            En esta etapa me consolidé como DevOps y SRE Senior, asumiendo la responsabilidad de diseñar
-                            arquitecturas multinube críticas y de alta disponibilidad. Llevé a cabo la automatización
-                            integral de la infraestructura mediante Terraform y Terragrunt, programando además
-                            herramientas CLI personalizadas en Go y Python para optimizar la eficiencia operativa del
-                            equipo.
+                            Diseño y mantenimiento de entornos multinube en producción con Terraform y Terragrunt,
+                            pipelines CI/CD y desarrollo de herramientas internas en Go y Python para quitar tareas
+                            repetitivas al equipo.
                         </p>
                     </div>
                 </div>
@@ -491,10 +570,8 @@
                         <h4 class="md:hidden font-sans text-sm font-semibold text-teal-600 dark:text-teal-400 mb-3">
                             Barcelona</h4>
                         <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm">
-                            Dejé atrás la dependencia del hardware físico para centrarme por completo en entornos Cloud
-                            y el paradigma nativo de la nube. Me especialicé en descomponer monolitos tradicionales y
-                            migrar infraestructuras locales críticas hacia Google Cloud Platform (GCP), adoptando por
-                            primera vez Kubernetes (GKE) como el estándar para orquestar microservicios en producción.
+                            Salto de servidores físicos a nube pública: migración de servicios locales hacia Google
+                            Cloud Platform (GCP) y primeros despliegues en producción sobre Kubernetes (GKE).
                         </p>
                     </div>
                 </div>
@@ -504,7 +581,7 @@
                         <span
                             class="px-3 py-1 bg-teal-500/10 text-teal-600 dark:text-teal-400 font-bold text-xs rounded-full uppercase">2017
                             - 2021</span>
-                        <h4 class="font-serif text-xl font-bold mt-3 text-slate-800 dark:text-slate-200">Los Inicios
+                        <h4 class="font-serif text-xl font-bold mt-3 text-slate-800 dark:text-slate-200">Los inicios
                         </h4>
                         <p class="text-sm text-slate-600 dark:text-slate-400">Oxford, Reino Unido</p>
                     </div>
@@ -520,15 +597,13 @@
                             class="inline-block md:hidden px-3 py-1 bg-teal-500/10 text-teal-600 dark:text-teal-400 font-bold text-xs rounded-full uppercase mb-3">2017
                             - 2021</span>
                         <h3 class="font-serif text-xl md:text-2xl font-bold text-slate-800 dark:text-slate-200 mb-1">
-                            Junior SysAdmin</h3>
+                            SysAdmin Linux</h3>
                         <h4 class="md:hidden font-sans text-sm font-semibold text-teal-600 dark:text-teal-400 mb-3">
                             Oxford, Reino Unido</h4>
                         <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm">
-                            Mis primeros pasos se centraron en dominar los cimientos de la infraestructura clásica:
-                            administración de servidores Linux y entornos complejos de virtualización sobre hipervisores
-                            ESXi. Más allá de resolver incidencias del día a día, fue en esta etapa donde comencé a
-                            automatizar tareas rutinarias e introducir contenedores en entornos locales, transformando
-                            el mantenimiento manual en flujos repetibles.
+                            Base de sistemas en producción: administración de servidores Linux, redes locales y
+                            virtualización sobre ESXi. Primeros proyectos de automatización con scripts y contenedores
+                            para eliminar tareas manuales.
                         </p>
                     </div>
                 </div>
@@ -546,7 +621,54 @@
                     tutoriales prácticos sobre infraestructura, automatización y redes.</p>
             </div>
 
-            <div class="max-w-2xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div
+                    class="relative bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 rounded-2xl overflow-hidden glow-card flex flex-col justify-between group transition-all duration-300 hover:scale-[1.01] hover:border-teal-500/40">
+                    <a href="blog/bash-a-cli-en-go.html" class="absolute inset-0 z-10"
+                        aria-label="Leer artículo: Cuándo jubilar un script de Bash y sustituirlo por una CLI en Go"></a>
+                    <div>
+                        <div class="h-52 relative overflow-hidden">
+                            <img src="img/go_cli_devops.svg" alt="CLI en Go para DevOps"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div
+                                class="absolute bottom-4 left-4 bg-teal-500/95 text-slate-950 px-3 py-1 rounded-md text-xs uppercase tracking-wider font-bold">
+                                Go y DevOps</div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 mb-3">
+                                <span class="material-symbols-outlined text-sm">schedule</span>
+                                <span>10 min de lectura</span>
+                                <span>•</span>
+                                <span>2 Dic 2026</span>
+                            </div>
+                            <h3
+                                class="font-serif text-xl font-bold mb-3 text-slate-800 dark:text-slate-100 group-hover:text-teal-500 dark:group-hover:text-teal-400 transition-colors">
+                                Cuándo jubilar un script de Bash y sustituirlo por una CLI en Go
+                            </h3>
+                            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-6">
+                                Cuándo deja de compensar mantener un script de operaciones en Bash y ejemplo en Go (solo
+                                librería estándar) con concurrencia, caducidad TLS, tests y binario estático.
+                            </p>
+                        </div>
+                    </div>
+                    <div
+                        class="p-8 pt-0 flex justify-between items-center border-t border-slate-200/30 dark:border-slate-800/20 mt-auto">
+                        <div class="flex gap-2">
+                            <span
+                                class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded text-[10px] font-semibold">Go</span>
+                            <span
+                                class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded text-[10px] font-semibold">CLI</span>
+                            <span
+                                class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded text-[10px] font-semibold">SRE</span>
+                        </div>
+                        <span
+                            class="text-xs font-semibold text-teal-600 dark:text-teal-400 group-hover:translate-x-1 transition-transform flex items-center gap-1 z-20">
+                            Leer artículo <span class="material-symbols-outlined text-xs"
+                                aria-hidden="true">arrow_forward</span>
+                        </span>
+                    </div>
+                </div>
+
                 <div
                     class="relative bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 rounded-2xl overflow-hidden glow-card flex flex-col justify-between group transition-all duration-300 hover:scale-[1.01] hover:border-teal-500/40">
                     <a href="blog/k0s-baremetal.html" class="absolute inset-0 z-10"
@@ -603,22 +725,20 @@
                 <div>
                     <span
                         class="px-4 py-1.5 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 font-semibold text-xs uppercase tracking-wider mb-6 inline-block">Contacto</span>
-                    <h2 class="font-serif text-4xl font-bold mb-6">Hablemos de tu próximo gran proyecto</h2>
+                    <h2 class="font-serif text-4xl font-bold mb-6">¿Hablamos de tu infraestructura?</h2>
                     <p class="text-slate-700 dark:text-slate-300 mb-8 leading-relaxed">
-                        ¿Tienes problemas de escalabilidad en tu infraestructura? ¿Necesitas asesoramiento técnico para
-                        migrar a Kubernetes o buscas incorporar un perfil técnico senior a tu equipo? Contáctame y
-                        busquemos la mejor solución.
+                        Si necesitáis auditar o simplificar vuestro entorno en la nube, bajar la factura cloud, organizar
+                        sesiones de formación para el equipo o pedir mi CV actualizado, escríbeme y te respondo en menos
+                        de 24 horas.
                     </p>
                     <div class="space-y-4">
                         <div class="flex items-center gap-3">
                             <span class="material-symbols-outlined text-teal-500">forum</span>
-                            <span class="text-slate-700 dark:text-slate-300">Usa el formulario de la derecha para
-                                iniciar una conversación.</span>
+                            <span class="text-slate-700 dark:text-slate-300">Usa el formulario de la derecha y te respondo por correo.</span>
                         </div>
                         <div class="flex items-center gap-3">
                             <span class="material-symbols-outlined text-teal-500">pin_drop</span>
-                            <span class="text-slate-700 dark:text-slate-300">España (Disponible para remoto
-                                global)</span>
+                            <span class="text-slate-700 dark:text-slate-300">España (trabajo en remoto)</span>
                         </div>
                     </div>
                 </div>
@@ -627,6 +747,7 @@
                     class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 rounded-2xl shadow-sm">
                     <form class="space-y-6" action="https://api.web3forms.com/submit" method="POST">
                         <input type="hidden" name="access_key" value="f1104e43-9fe4-4ba9-afee-6e7ce58edc8f">
+                        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
                         <div>
                             <label for="name"
                                 class="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">Nombre</label>
@@ -636,7 +757,7 @@
                         <div>
                             <label for="email"
                                 class="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">Correo
-                                Electrónico</label>
+                                electrónico</label>
                             <input type="email" id="email" name="email" required
                                 class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-slate-800 dark:text-slate-200 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-all">
                         </div>
@@ -674,7 +795,7 @@
             <div class="flex gap-6 text-sm">
                 <a href="privacidad.html"
                     class="text-slate-600 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors">Política
-                    de Privacidad</a>
+                    de privacidad</a>
                 <a href="https://github.com/jmolina-dev" target="_blank" rel="noopener noreferrer"
                     class="text-slate-600 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors">GitHub</a>
                 <a href="https://www.linkedin.com/in/jmolinaperez" target="_blank" rel="noopener noreferrer"
