@@ -39,8 +39,8 @@ jobs:
           
           rm input.css
           
-          sed -i '/cdn.tailwindcss.com/d' index.html blog/*.html
-          sed -i '/js\/tailwind-config.js/d' index.html blog/*.html
+          sed -i '/cdn.tailwindcss.com/d' index.html privacidad.html blog/*.html
+          sed -i '/js\/tailwind-config.js/d' index.html privacidad.html blog/*.html
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
