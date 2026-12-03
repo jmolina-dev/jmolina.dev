@@ -8,20 +8,20 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <meta name="description"
-        content="Portfolio de Juanjo Molina, Especialista en DevOps, SRE y Sistemas Linux con más de 7 años de experiencia. Mentoría, consultoría y formación técnica." />
+        content="Juanjo Molina, ingeniero DevOps, SRE y sistemas Linux con más de 7 años de experiencia. Consultoría cloud en GCP, desarrollo en Go y Next.js, y formación técnica." />
     <link rel="canonical" href="https://jmolina.dev/" />
     <link rel="preload" href="img/avatar.webp" as="image" type="image/webp" fetchpriority="high" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://jmolina.dev/" />
     <meta property="og:title" content="Juanjo Molina | Ingeniero DevOps, SRE y Sistemas Linux" />
     <meta property="og:description"
-        content="Especialista en DevOps, SRE y Sistemas Linux. Consultoría y formación técnica." />
+        content="Ingeniero DevOps, SRE y sistemas Linux. Consultoría cloud, desarrollo en Go y Next.js, y formación técnica." />
     <meta property="og:image" content="https://jmolina.dev/img/avatar.JPEG" />
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://jmolina.dev/" />
     <meta property="twitter:title" content="Juanjo Molina | Ingeniero DevOps, SRE y Sistemas Linux" />
     <meta property="twitter:description"
-        content="Especialista en DevOps, SRE y Sistemas Linux. Consultoría y formación técnica." />
+        content="Ingeniero DevOps, SRE y sistemas Linux. Consultoría cloud, desarrollo en Go y Next.js, y formación técnica." />
     <meta property="twitter:image" content="https://jmolina.dev/img/avatar.JPEG" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,7 +42,15 @@
             rel="stylesheet" />
     </noscript>
 
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (t === 'light' || (!t && !window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <script src="js/tailwind-config.js"></script>
 
     <link href="css/style.css" rel="stylesheet" />
@@ -63,7 +71,10 @@
         "DevOps",
         "Site Reliability Engineering (SRE)",
         "Linux Systems",
+        "Google Cloud Platform (GCP)",
         "Kubernetes",
+        "Go (Golang)",
+        "Next.js",
         "GitOps",
         "CI/CD Pipelines",
         "Infrastructure as Code (IaC)",
@@ -90,12 +101,13 @@
         <div class="max-w-maxwidth mx-auto px-6 h-16 flex justify-between items-center">
             <a href="#hero" class="font-serif text-xl font-bold text-gradient-primary">jmolina.dev</a>
 
-            <nav class="hidden md:flex items-center gap-7">
+            <nav class="hidden md:flex items-center gap-6">
                 <a href="#servicios"
                     class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Servicios</a>
+                <a href="#proyectos"
+                    class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Proyectos</a>
                 <a href="#habilidades"
-                    class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Stack
-                    técnico</a>
+                    class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Stack</a>
                 <a href="#trayectoria"
                     class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Trayectoria</a>
                 <a href="#blog"
@@ -109,13 +121,13 @@
             </nav>
 
             <div class="flex items-center gap-4">
-                <button id="theme-toggle"
+                <button id="theme-toggle" type="button" aria-label="Cambiar tema claro u oscuro"
                     class="p-2 rounded-lg text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all">
-                    <span id="theme-toggle-icon" class="material-symbols-outlined text-2xl">light_mode</span>
+                    <span id="theme-toggle-icon" class="material-symbols-outlined text-2xl" aria-hidden="true">light_mode</span>
                 </button>
-                <button id="menu-burger"
+                <button id="menu-burger" type="button" aria-label="Abrir menú de navegación"
                     class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50">
-                    <span class="material-symbols-outlined text-2xl">menu</span>
+                    <span class="material-symbols-outlined text-2xl" aria-hidden="true">menu</span>
                 </button>
             </div>
         </div>
@@ -127,17 +139,18 @@
             <div>
                 <div class="flex justify-between items-center mb-12">
                     <span class="font-serif text-xl font-bold text-gradient-primary">jmolina.dev</span>
-                    <button id="menu-close"
+                    <button id="menu-close" type="button" aria-label="Cerrar menú de navegación"
                         class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
-                        <span class="material-symbols-outlined text-2xl">close</span>
+                        <span class="material-symbols-outlined text-2xl" aria-hidden="true">close</span>
                     </button>
                 </div>
                 <nav class="flex flex-col gap-6">
                     <a href="#servicios"
                         class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-primary">Servicios</a>
+                    <a href="#proyectos"
+                        class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-primary">Proyectos</a>
                     <a href="#habilidades"
-                        class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-primary">Stack
-                        técnico</a>
+                        class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-primary">Stack</a>
                     <a href="#trayectoria"
                         class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-primary">Trayectoria</a>
                     <a href="#blog"
@@ -178,19 +191,19 @@
                             DevOps, SRE y sistemas Linux</span>
                     </h1>
                     <p class="font-sans text-lg text-slate-700 dark:text-slate-300 mb-10 leading-relaxed max-w-xl">
-                        Más de 7 años trabajando con Linux, contenedores y nube pública. Compagino la consultoría técnica
-                        (auditorías, simplificación de infraestructuras y recorte de costes cloud) con la
-                        <strong class="text-slate-800 dark:text-slate-200">formación práctica y mentoría</strong>
-                        para equipos y profesionales.
+                        Más de 7 años administrando servidores Linux, contenedores y nube pública. Combino la ingeniería
+                        de sistemas y el desarrollo en Go con la
+                        <strong class="text-slate-800 dark:text-slate-200">consultoría y formación técnica</strong>
+                        para empresas y desarrolladores.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
                         <a href="#contacto"
                             class="px-8 py-4 bg-teal-600 text-white font-semibold rounded-xl hover:bg-teal-500 shadow-lg shadow-teal-500/20 dark:shadow-teal-900/30 transition-all text-center">
                             Trabajemos juntos
                         </a>
-                        <a href="#servicios"
+                        <a href="#proyectos"
                             class="px-8 py-4 bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold rounded-xl hover:brightness-105 transition-all text-center">
-                            Ver servicios
+                            Ver proyectos
                         </a>
                     </div>
                 </div>
@@ -212,15 +225,17 @@
         <section id="servicios"
             class="py-24 max-w-maxwidth mx-auto px-6 border-t border-slate-200/50 dark:border-slate-800/50">
             <div class="text-center mb-16">
+                <span
+                    class="px-4 py-1.5 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 font-semibold text-xs uppercase tracking-wider mb-4 inline-block">Servicios</span>
                 <h2 class="font-serif text-3xl md:text-4xl font-bold mb-4">En qué puedo ayudarte</h2>
-                <p class="text-slate-700 dark:text-slate-300 max-w-2xl mx-auto">Trabajo directamente con empresas y
-                    desarrolladores que necesitan poner orden en sus servidores, reducir costes en la nube y ganar
-                    autonomía sin depender de terceros.</p>
+                <p class="text-slate-700 dark:text-slate-300 max-w-2xl mx-auto">Trabajo con empresas, agencias y
+                    desarrolladores que necesitan poner orden en su infraestructura, sacar adelante despliegues o ganar
+                    autonomía en sistemas.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div
-                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-8 rounded-2xl glow-card flex flex-col justify-between transition-all duration-300">
+                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-8 rounded-2xl glow-card hover:border-teal-500/40 flex flex-col justify-between transition-all duration-300">
                     <div>
                         <div class="flex items-center gap-3 mb-6">
                             <div
@@ -229,23 +244,23 @@
                             </div>
                             <div>
                                 <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-200">
-                                    Auditoría y simplificación</h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">Cloud, Linux y costes</p>
+                                    Sistemas y nube</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Auditoría, orden y operación</p>
                             </div>
                         </div>
                         <p class="text-sm text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
-                            Revisión de infraestructuras heredadas en GCP y Linux: cierro accesos innecesarios,
-                            automatizo copias de seguridad probadas, ajusto alertas y recorto gasto mensual sin frenar
-                            tu operativa.
+                            Revisión de servidores Linux y entornos en GCP: quitar complejidad heredada, dejar
+                            resueltos backups y monitorización, ajustar recursos y bajar gasto innecesario.
                         </p>
                     </div>
-                    <p class="text-xs font-semibold text-teal-600 dark:text-teal-400 pt-4 border-t border-slate-200/40 dark:border-slate-800/60">
-                        GCP · Docker Compose · Backups · Ahorro cloud
+                    <p
+                        class="text-xs font-semibold text-teal-600 dark:text-teal-400 pt-4 border-t border-slate-200/40 dark:border-slate-800/60">
+                        GCP · Linux · Docker · Terraform
                     </p>
                 </div>
 
                 <div
-                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-8 rounded-2xl glow-card flex flex-col justify-between transition-all duration-300">
+                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-8 rounded-2xl glow-card hover:border-teal-500/40 flex flex-col justify-between transition-all duration-300">
                     <div>
                         <div class="flex items-center gap-3 mb-6">
                             <div
@@ -259,214 +274,347 @@
                             </div>
                         </div>
                         <p class="text-sm text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
-                            Sesiones prácticas online sobre vuestra propia infraestructura real (o laboratorios guiados)
-                            de Linux, Docker, redes y cloud, siempre acompañadas de manuales claros y listos para el día
-                            a día.
+                            Sesiones prácticas online sobre vuestra propia infraestructura (o sobre temario a medida) de
+                            Linux, Docker, redes y cloud, acompañadas de documentación clara para el día a día.
                         </p>
                     </div>
-                    <p class="text-xs font-semibold text-teal-600 dark:text-teal-400 pt-4 border-t border-slate-200/40 dark:border-slate-800/60">
-                        Formación a empresas · Mentoría 1 a 1 · Documentación
+                    <p
+                        class="text-xs font-semibold text-teal-600 dark:text-teal-400 pt-4 border-t border-slate-200/40 dark:border-slate-800/60">
+                        Formación a empresas · Mentoría 1 a 1 · Manuales
                     </p>
                 </div>
 
                 <div
-                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-8 rounded-2xl glow-card flex flex-col justify-between transition-all duration-300">
+                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-8 rounded-2xl glow-card hover:border-teal-500/40 flex flex-col justify-between transition-all duration-300">
                     <div>
                         <div class="flex items-center gap-3 mb-6">
                             <div
                                 class="w-12 h-12 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500">
-                                <span class="material-symbols-outlined text-3xl">hub</span>
+                                <span class="material-symbols-outlined text-3xl">deployed_code</span>
                             </div>
                             <div>
                                 <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-200">
-                                    Kubernetes y automatización</h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">DevOps y SRE</p>
+                                    Desarrollo y despliegue</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Herramientas, web y hosting</p>
                             </div>
                         </div>
                         <p class="text-sm text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
-                            Para equipos que sí necesitan escalar: diseño de pipelines CI/CD, infraestructura como código
-                            con Terraform, clústeres Kubernetes en nube o bare-metal (k0s, Cilium) y observabilidad.
+                            Desarrollo de herramientas y servicios en Go, automatización de CI/CD y proyectos web en
+                            Next.js con puesta en producción rápida, DNS gestionado y mantenimiento mínimo.
                         </p>
                     </div>
-                    <p class="text-xs font-semibold text-teal-600 dark:text-teal-400 pt-4 border-t border-slate-200/40 dark:border-slate-800/60">
-                        Kubernetes · Terraform · GitHub Actions · Grafana
+                    <p
+                        class="text-xs font-semibold text-teal-600 dark:text-teal-400 pt-4 border-t border-slate-200/40 dark:border-slate-800/60">
+                        Go · Next.js · Cloudflare · Kubernetes
                     </p>
                 </div>
+            </div>
+
+            <div
+                class="mt-8 bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-6 md:p-7 rounded-2xl glow-card hover:border-teal-500/40 transition-all duration-300 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="flex items-start gap-4 max-w-2xl">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500 shrink-0 mt-0.5">
+                        <span class="material-symbols-outlined text-2xl" aria-hidden="true">schedule</span>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">
+                            Soporte puntual o bolsa de horas (sin permanencia)</h3>
+                        <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                            Para empresas y agencias sin departamento propio de sistemas que quieren un proveedor
+                            técnico de confianza al que recurrir ante incidencias, migraciones o mejoras periódicas.
+                            También trabajo por proyecto cerrado según alcance.
+                        </p>
+                    </div>
+                </div>
+                <a href="#contacto"
+                    class="px-5 py-2.5 bg-teal-600/10 text-teal-600 dark:text-teal-400 dark:bg-teal-500/10 hover:bg-teal-600 hover:text-white dark:hover:bg-teal-500 dark:hover:text-slate-950 text-sm font-semibold rounded-xl transition-all text-center shrink-0">
+                    Consultar disponibilidad
+                </a>
+            </div>
+        </section>
+
+        <section id="proyectos"
+            class="py-24 max-w-maxwidth mx-auto px-6 border-t border-slate-200/50 dark:border-slate-800/50 bg-slate-50/50 dark:bg-slate-950/20">
+            <div class="text-center mb-16">
+                <span
+                    class="px-4 py-1.5 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 font-semibold text-xs uppercase tracking-wider mb-4 inline-block">Trabajo
+                    reciente</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold mb-4">Proyectos destacados</h2>
+                <p class="text-slate-700 dark:text-slate-300 max-w-2xl mx-auto">Dos ejemplos recientes entre desarrollo
+                    web con hosting gestionado e ingeniería de producto propio en Go.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <article
+                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 rounded-2xl overflow-hidden glow-card flex flex-col justify-between group transition-all duration-300 hover:border-teal-500/40">
+                    <div>
+                        <a href="https://compascomunicacion.es/" target="_blank" rel="noopener noreferrer"
+                            aria-label="Abrir compascomunicacion.es en una pestaña nueva"
+                            class="block h-56 relative overflow-hidden border-b border-slate-200/50 dark:border-slate-800/60 bg-slate-100 dark:bg-slate-900">
+                            <img src="img/proyecto_compas.webp" alt="Captura de la web de Compás Comunicación"
+                                loading="lazy" decoding="async"
+                                class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent pointer-events-none">
+                            </div>
+                            <span
+                                class="absolute bottom-3.5 left-4 bg-teal-500/95 text-slate-950 px-2.5 py-1 rounded-md text-[11px] uppercase tracking-wider font-bold shadow-sm">En
+                                producción</span>
+                        </a>
+                        <div class="p-8 pb-6">
+                            <p class="text-xs font-semibold text-teal-600 dark:text-teal-400 uppercase tracking-wider mb-1.5">
+                                Web corporativa y hosting</p>
+                            <h3
+                                class="font-serif text-xl font-bold text-slate-800 dark:text-slate-100 mb-3 group-hover:text-teal-500 dark:group-hover:text-teal-400 transition-colors">
+                                Compás Comunicación</h3>
+                            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                                Desarrollo de la nueva web en Next.js para dejar atrás un WordPress antiguo y pesado. Me
+                                encargué tanto del código como de la migración de DNS, despliegue estático y entrega tras
+                                Cloudflare para conseguir carga rápida y mantenimiento mínimo.
+                            </p>
+                        </div>
+                    </div>
+                    <div
+                        class="px-8 pb-8 pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/40 dark:border-slate-800/60">
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30">Next.js</span>
+                            <span
+                                class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30">Cloudflare</span>
+                            <span
+                                class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30">Hosting</span>
+                        </div>
+                        <a href="https://compascomunicacion.es/" target="_blank" rel="noopener noreferrer"
+                            class="text-xs font-semibold text-teal-600 dark:text-teal-400 hover:text-teal-500 inline-flex items-center gap-1 transition-colors">
+                            Visitar web
+                            <span class="material-symbols-outlined text-sm" aria-hidden="true">open_in_new</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article
+                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 rounded-2xl overflow-hidden glow-card flex flex-col justify-between group transition-all duration-300 hover:border-teal-500/40">
+                    <div>
+                        <div
+                            class="h-56 relative overflow-hidden border-b border-slate-200/50 dark:border-slate-800/60 bg-slate-100 dark:bg-slate-900">
+                            <img src="img/proyecto_campus.webp" alt="Captura del catálogo interno de la plataforma LMS en Go"
+                                loading="lazy" decoding="async"
+                                class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent pointer-events-none">
+                            </div>
+                            <span
+                                class="absolute bottom-3.5 left-4 bg-slate-900/85 text-slate-100 px-2.5 py-1 rounded-md text-[11px] uppercase tracking-wider font-bold shadow-sm">En
+                                desarrollo</span>
+                        </div>
+                        <div class="p-8 pb-6">
+                            <p class="text-xs font-semibold text-teal-600 dark:text-teal-400 uppercase tracking-wider mb-1.5">
+                                Proyecto propio</p>
+                            <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-100 mb-3">
+                                Plataforma LMS en Go</h3>
+                            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                                Campus técnico propio diseñado desde cero para formación en Linux y DevOps. Arquitectura
+                                modular en Go con servicios comunicados por gRPC e interfaz renderizada en servidor con
+                                HTMX, buscando un despliegue ligero sin depender de un LMS comercial ni de un SPA pesado.
+                            </p>
+                        </div>
+                    </div>
+                    <div
+                        class="px-8 pb-8 pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/40 dark:border-slate-800/60">
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30">Go</span>
+                            <span
+                                class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30">gRPC</span>
+                            <span
+                                class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30">HTMX</span>
+                            <span
+                                class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30">Docker</span>
+                        </div>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                            Lanzamiento próximo
+                        </span>
+                    </div>
+                </article>
             </div>
         </section>
 
         <section id="habilidades"
             class="py-24 max-w-maxwidth mx-auto px-6 border-t border-slate-200/50 dark:border-slate-800/50">
             <div class="text-center mb-16">
+                <span
+                    class="px-4 py-1.5 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 font-semibold text-xs uppercase tracking-wider mb-4 inline-block">Stack
+                    técnico</span>
                 <h2 class="font-serif text-3xl md:text-4xl font-bold mb-4">Habilidades y stack técnico</h2>
-                <p class="text-slate-700 dark:text-slate-300 max-w-xl mx-auto">Tecnologías y herramientas con las que
+                <p class="text-slate-700 dark:text-slate-300 max-w-2xl mx-auto">Tecnologías y herramientas con las que
                     trabajo en el día a día en servidores, nube y automatización.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div
-                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-8 rounded-2xl glow-card flex flex-col justify-between transition-all duration-300">
+                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-8 rounded-2xl glow-card hover:border-teal-500/40 flex flex-col justify-between transition-all duration-300">
                     <div>
                         <div class="flex items-center gap-3 mb-6">
                             <div
-                                class="w-12 h-12 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500">
-                                <span class="material-symbols-outlined text-3xl">cloud</span>
+                                class="w-12 h-12 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500 shrink-0">
+                                <span class="material-symbols-outlined text-3xl" aria-hidden="true">cloud</span>
                             </div>
                             <div>
-                                <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-200">
+                                <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-100">
                                     Automatización e IaC</h3>
                                 <p class="text-xs text-slate-500 dark:text-slate-400">Infraestructura y despliegues</p>
                             </div>
                         </div>
-                        <p class="text-sm text-slate-700 dark:text-slate-300 mb-8 leading-relaxed">
+                        <p class="text-sm text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
                             Aprovisionamiento de infraestructura como código y pipelines CI/CD automatizados. Módulos
                             claros y mantenibles para replicar entornos sin pasos manuales ni sorpresas.
                         </p>
                     </div>
-                    <div class="flex flex-wrap gap-2">
+                    <div class="flex flex-wrap gap-2 pt-5 border-t border-slate-200/40 dark:border-slate-800/60">
                         <span
-                            class="px-3 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 dark:hover:bg-teal-500/5 transition-all duration-300 cursor-default">Terraform
+                            class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 transition-all duration-300 cursor-default">Terraform
                             &amp; Terragrunt</span>
                         <span
-                            class="px-3 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 dark:hover:bg-teal-500/5 transition-all duration-300 cursor-default">GitOps</span>
+                            class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 transition-all duration-300 cursor-default">GitOps</span>
                         <span
-                            class="px-3 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 dark:hover:bg-teal-500/5 transition-all duration-300 cursor-default">GitHub
+                            class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 transition-all duration-300 cursor-default">GitHub
                             Actions</span>
                         <span
-                            class="px-3 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 dark:hover:bg-teal-500/5 transition-all duration-300 cursor-default">Jenkins</span>
+                            class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 transition-all duration-300 cursor-default">Jenkins</span>
                         <span
-                            class="px-3 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 dark:hover:bg-teal-500/5 transition-all duration-300 cursor-default">Helm
+                            class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 transition-all duration-300 cursor-default">Helm
                             &amp; Kustomize</span>
                     </div>
                 </div>
 
                 <div
-                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-8 rounded-2xl glow-card flex flex-col justify-between transition-all duration-300">
+                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-8 rounded-2xl glow-card hover:border-teal-500/40 flex flex-col justify-between transition-all duration-300">
                     <div>
                         <div class="flex items-center gap-3 mb-6">
                             <div
-                                class="w-12 h-12 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500">
-                                <span class="material-symbols-outlined text-3xl">dns</span>
+                                class="w-12 h-12 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500 shrink-0">
+                                <span class="material-symbols-outlined text-3xl" aria-hidden="true">dns</span>
                             </div>
                             <div>
-                                <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-200">Orquestación
+                                <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-100">Orquestación
                                     y redes</h3>
                                 <p class="text-xs text-slate-500 dark:text-slate-400">Kernel y container engine</p>
                             </div>
                         </div>
-                        <p class="text-sm text-slate-700 dark:text-slate-300 mb-8 leading-relaxed">
+                        <p class="text-sm text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
                             Gestión de clústeres Kubernetes en nube y bare-metal, contenedores Docker y Podman,
                             políticas de red y enrutamiento con Cilium eBPF.
                         </p>
                     </div>
-                    <div class="flex flex-wrap gap-2">
+                    <div class="flex flex-wrap gap-2 pt-5 border-t border-slate-200/40 dark:border-slate-800/60">
                         <span
-                            class="px-3 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 dark:hover:bg-teal-500/5 transition-all duration-300 cursor-default">Kubernetes
+                            class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 transition-all duration-300 cursor-default">Kubernetes
                             (k0s/GKE)</span>
                         <span
-                            class="px-3 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 dark:hover:bg-teal-500/5 transition-all duration-300 cursor-default">Cilium
+                            class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 transition-all duration-300 cursor-default">Cilium
                             eBPF</span>
                         <span
-                            class="px-3 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 dark:hover:bg-teal-500/5 transition-all duration-300 cursor-default">Docker
+                            class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 transition-all duration-300 cursor-default">Docker
                             &amp; Podman</span>
                         <span
-                            class="px-3 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 dark:hover:bg-teal-500/5 transition-all duration-300 cursor-default">Linux
+                            class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 transition-all duration-300 cursor-default">Linux
                             (AlmaLinux/Debian)</span>
                         <span
-                            class="px-3 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 dark:hover:bg-teal-500/5 transition-all duration-300 cursor-default">Ingress
+                            class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 transition-all duration-300 cursor-default">Ingress
                             (Nginx/Traefik)</span>
                     </div>
                 </div>
 
                 <div
-                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-8 rounded-2xl glow-card flex flex-col justify-between transition-all duration-300">
+                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-8 rounded-2xl glow-card hover:border-teal-500/40 flex flex-col justify-between transition-all duration-300">
                     <div>
                         <div class="flex items-center gap-3 mb-6">
                             <div
-                                class="w-12 h-12 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500">
-                                <span class="material-symbols-outlined text-3xl">terminal</span>
+                                class="w-12 h-12 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500 shrink-0">
+                                <span class="material-symbols-outlined text-3xl" aria-hidden="true">terminal</span>
                             </div>
                             <div>
-                                <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-200">Sistemas y
+                                <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-100">Sistemas y
                                     observabilidad</h3>
                                 <p class="text-xs text-slate-500 dark:text-slate-400">Desarrollo y telemetría</p>
                             </div>
                         </div>
-                        <p class="text-sm text-slate-700 dark:text-slate-300 mb-8 leading-relaxed">
+                        <p class="text-sm text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
                             Desarrollo de utilidades y servicios en Go y Python, y despliegue de stacks de
                             monitorización y logs (Prometheus, Grafana, Loki) para detectar fallos antes que los
                             usuarios.
                         </p>
                     </div>
-                    <div class="flex flex-wrap gap-2">
+                    <div class="flex flex-wrap gap-2 pt-5 border-t border-slate-200/40 dark:border-slate-800/60">
                         <span
-                            class="px-3 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 dark:hover:bg-teal-500/5 transition-all duration-300 cursor-default">Go
+                            class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 transition-all duration-300 cursor-default">Go
                             (Golang)</span>
                         <span
-                            class="px-3 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 dark:hover:bg-teal-500/5 transition-all duration-300 cursor-default">Python</span>
+                            class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 transition-all duration-300 cursor-default">Python</span>
                         <span
-                            class="px-3 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 dark:hover:bg-teal-500/5 transition-all duration-300 cursor-default">Grafana
+                            class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 transition-all duration-300 cursor-default">Grafana
                             &amp; Prometheus</span>
                         <span
-                            class="px-3 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 dark:hover:bg-teal-500/5 transition-all duration-300 cursor-default">Loki
+                            class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 transition-all duration-300 cursor-default">Loki
                             &amp; Promtail</span>
                         <span
-                            class="px-3 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 dark:hover:bg-teal-500/5 transition-all duration-300 cursor-default">PostgreSQL
+                            class="px-2.5 py-1 bg-slate-100/80 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 text-xs rounded-lg border border-slate-200/50 dark:border-slate-700/30 hover:border-teal-500/50 dark:hover:border-teal-500/30 hover:bg-teal-500/5 transition-all duration-300 cursor-default">PostgreSQL
                             &amp; Redis</span>
                     </div>
                 </div>
             </div>
 
-            <div
-                class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-12 pt-12 border-t border-slate-200/50 dark:border-slate-800/50">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
                 <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex gap-4 items-start hover:border-teal-500/30 transition-all duration-300">
+                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-6 md:p-7 rounded-2xl glow-card hover:border-teal-500/40 flex gap-4 items-start transition-all duration-300">
                     <div
-                        class="w-10 h-10 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500 shrink-0">
-                        <span class="material-symbols-outlined text-2xl">co_present</span>
+                        class="w-10 h-10 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500 shrink-0 mt-0.5">
+                        <span class="material-symbols-outlined text-2xl" aria-hidden="true">co_present</span>
                     </div>
                     <div>
-                        <h4 class="font-serif text-lg font-bold mb-2">Docencia y mentoría IT</h4>
+                        <h4 class="font-serif text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">Docencia y
+                            mentoría IT</h4>
                         <p
-                            class="text-[11px] text-teal-600 dark:text-teal-400 font-semibold uppercase tracking-wider mb-2">
-                            Clases particulares online</p>
+                            class="text-[11px] text-teal-600 dark:text-teal-400 font-semibold uppercase tracking-wider mb-2.5">
+                            Valoración 5/5 en clases online</p>
                         <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                            Mentorías 1-a-1 y clases particulares online enfocadas en acelerar la adopción de Linux,
-                            DevOps y Kubernetes. Explicaciones conceptuales con aplicaciones prácticas.
+                            Mentorías 1 a 1 y formación práctica en Linux, redes, Docker y Kubernetes. Explicaciones
+                            directas aplicadas a casos reales.
                         </p>
                     </div>
                 </div>
                 <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex gap-4 items-start hover:border-teal-500/30 transition-all duration-300">
+                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-6 md:p-7 rounded-2xl glow-card hover:border-teal-500/40 flex gap-4 items-start transition-all duration-300">
                     <div
-                        class="w-10 h-10 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500 shrink-0">
-                        <span class="material-symbols-outlined text-2xl">school</span>
+                        class="w-10 h-10 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500 shrink-0 mt-0.5">
+                        <span class="material-symbols-outlined text-2xl" aria-hidden="true">school</span>
                     </div>
                     <div>
-                        <h4 class="font-serif text-lg font-bold mb-2">Educación</h4>
+                        <h4 class="font-serif text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">Educación</h4>
                         <p
-                            class="text-[11px] text-teal-600 dark:text-teal-400 font-semibold uppercase tracking-wider mb-2">
+                            class="text-[11px] text-teal-600 dark:text-teal-400 font-semibold uppercase tracking-wider mb-2.5">
                             Sistemas y redes (2017)</p>
                         <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                            Técnico en Sistemas Microinformáticos y Redes por el IES Francisco de Goya. Sólida base
-                            práctica en administración de sistemas locales y despliegue de redes.
+                            Técnico en Sistemas Microinformáticos y Redes por el IES Francisco de Goya. Base práctica en
+                            administración de sistemas locales y despliegue de redes.
                         </p>
                     </div>
                 </div>
                 <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex gap-4 items-start hover:border-teal-500/30 transition-all duration-300">
+                    class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-6 md:p-7 rounded-2xl glow-card hover:border-teal-500/40 flex gap-4 items-start transition-all duration-300">
                     <div
-                        class="w-10 h-10 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500 shrink-0">
-                        <span class="material-symbols-outlined text-2xl">translate</span>
+                        class="w-10 h-10 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500 shrink-0 mt-0.5">
+                        <span class="material-symbols-outlined text-2xl" aria-hidden="true">translate</span>
                     </div>
                     <div>
-                        <h4 class="font-serif text-lg font-bold mb-2">Idiomas</h4>
+                        <h4 class="font-serif text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">Idiomas</h4>
                         <p
-                            class="text-[11px] text-teal-600 dark:text-teal-400 font-semibold uppercase tracking-wider mb-2">
+                            class="text-[11px] text-teal-600 dark:text-teal-400 font-semibold uppercase tracking-wider mb-2.5">
                             Competencia C1 / nativo</p>
                         <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                             Español nativo e inglés con nivel C1 certificado. Experiencia impartiendo formación técnica
-                            y colaborando activamente en inglés con equipos internacionales.
+                            y colaborando en inglés con equipos internacionales.
                         </p>
                     </div>
                 </div>
@@ -508,9 +656,8 @@
                         <h4 class="md:hidden font-sans text-sm font-semibold text-teal-600 dark:text-teal-400 mb-3">
                             Remoto</h4>
                         <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm">
-                            Trabajo por cuenta propia ayudando a empresas con auditorías de infraestructura, recorte de
-                            costes cloud, copias de seguridad y automatización en GCP, Linux y Kubernetes, además de
-                            impartir formación práctica a medida y mentorías 1 a 1.
+                            Trabajo por cuenta propia en consultoría de sistemas y nube (GCP, Linux, Docker),
+                            despliegues web en Next.js y formación técnica a medida para empresas y particulares.
                         </p>
                     </div>
                 </div>
@@ -690,7 +837,7 @@
                             </div>
                             <h3
                                 class="font-serif text-xl font-bold mb-3 text-slate-800 dark:text-slate-100 group-hover:text-teal-500 dark:group-hover:text-teal-400 transition-colors">
-                                Clúster Kubernetes Bare-Metal: AlmaLinux 10, k0s y Cilium (Single-Node)
+                                Clúster Kubernetes bare-metal: AlmaLinux 10, k0s y Cilium (single-node)
                             </h3>
                             <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-6">
                                 Guía completa para desplegar un nodo único de producción en un servidor físico.
@@ -725,9 +872,9 @@
                 <div>
                     <span
                         class="px-4 py-1.5 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 font-semibold text-xs uppercase tracking-wider mb-6 inline-block">Contacto</span>
-                    <h2 class="font-serif text-4xl font-bold mb-6">¿Hablamos de tu infraestructura?</h2>
+                    <h2 class="font-serif text-4xl font-bold mb-6">¿Hablamos?</h2>
                     <p class="text-slate-700 dark:text-slate-300 mb-8 leading-relaxed">
-                        Si necesitáis auditar o simplificar vuestro entorno en la nube, bajar la factura cloud, organizar
+                        Si necesitáis ayuda con vuestra infraestructura, poner en marcha un despliegue, organizar
                         sesiones de formación para el equipo o pedir mi CV actualizado, escríbeme y te respondo en menos
                         de 24 horas.
                     </p>
@@ -769,7 +916,7 @@
                         </div>
                         <div class="flex items-start gap-3">
                             <input type="checkbox" id="privacy" name="privacy" required
-                                class="mt-1 rounded border-slate-300 dark:border-slate-700 text-teal-600 focus:ring-teal-500 bg-transparent">
+                                class="mt-1 h-4 w-4 rounded border-slate-300 dark:border-slate-700 accent-teal-600 text-teal-600 focus:ring-teal-500 bg-transparent">
                             <label for="privacy" class="text-xs text-slate-600 dark:text-slate-400">
                                 Acepto la <a href="privacidad.html" target="_blank"
                                     class="text-teal-600 dark:text-teal-400 underline hover:text-teal-500">política de

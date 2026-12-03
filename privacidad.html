@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Política de Privacidad | Juan José Molina Pérez</title>
+    <title>Política de privacidad | Juan José Molina Pérez</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <meta name="robots" content="noindex, follow" />
@@ -33,7 +33,15 @@
             rel="stylesheet" />
     </noscript>
 
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (t === 'light' || (!t && !window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <script src="js/tailwind-config.js"></script>
 
     <link href="css/style.css" rel="stylesheet" />
@@ -56,12 +64,13 @@
         <div class="max-w-maxwidth mx-auto px-6 h-16 flex justify-between items-center">
             <a href="index.html" class="font-serif text-xl font-bold text-gradient-primary">jmolina.dev</a>
 
-            <nav class="hidden md:flex items-center gap-7">
+            <nav class="hidden md:flex items-center gap-6">
                 <a href="index.html#servicios"
                     class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Servicios</a>
+                <a href="index.html#proyectos"
+                    class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Proyectos</a>
                 <a href="index.html#habilidades"
-                    class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Stack
-                    técnico</a>
+                    class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Stack</a>
                 <a href="index.html#trayectoria"
                     class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Trayectoria</a>
                 <a href="index.html#blog"
@@ -75,13 +84,13 @@
             </nav>
 
             <div class="flex items-center gap-4">
-                <button id="theme-toggle"
+                <button id="theme-toggle" type="button" aria-label="Cambiar tema claro u oscuro"
                     class="p-2 rounded-lg text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all">
-                    <span id="theme-toggle-icon" class="material-symbols-outlined text-2xl">light_mode</span>
+                    <span id="theme-toggle-icon" class="material-symbols-outlined text-2xl" aria-hidden="true">light_mode</span>
                 </button>
-                <button id="menu-burger"
+                <button id="menu-burger" type="button" aria-label="Abrir menú de navegación"
                     class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50">
-                    <span class="material-symbols-outlined text-2xl">menu</span>
+                    <span class="material-symbols-outlined text-2xl" aria-hidden="true">menu</span>
                 </button>
             </div>
         </div>
@@ -93,15 +102,18 @@
             <div>
                 <div class="flex justify-between items-center mb-12">
                     <a href="index.html" class="font-serif text-xl font-bold text-gradient-primary">jmolina.dev</a>
-                    <button id="menu-close"
+                    <button id="menu-close" type="button" aria-label="Cerrar menú de navegación"
                         class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
-                        <span class="material-symbols-outlined text-2xl">close</span>
+                        <span class="material-symbols-outlined text-2xl" aria-hidden="true">close</span>
                     </button>
                 </div>
                 <nav class="flex flex-col gap-6">
+                    <a href="index.html#servicios"
+                        class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-primary">Servicios</a>
+                    <a href="index.html#proyectos"
+                        class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-primary">Proyectos</a>
                     <a href="index.html#habilidades"
-                        class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-primary">Stack
-                        Técnico</a>
+                        class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-primary">Stack</a>
                     <a href="index.html#trayectoria"
                         class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-primary">Trayectoria</a>
                     <a href="index.html#blog"
@@ -132,7 +144,7 @@
     <main class="flex-grow pt-24 pb-16">
         <article class="max-w-3xl mx-auto px-6 py-12">
             <h1 class="font-serif text-4xl font-bold mb-4 text-slate-900 dark:text-white border-b border-slate-200/50 dark:border-slate-800/50 pb-4">
-                Política de Privacidad
+                Política de privacidad
             </h1>
             <p class="text-xs text-slate-400 mb-8">Última actualización: 18 de junio de 2026</p>
 
@@ -144,7 +156,7 @@
                 </section>
 
                 <section class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-6 rounded-2xl">
-                    <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-4">1. Responsable del Tratamiento</h2>
+                    <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-4">1. Responsable del tratamiento</h2>
                     <ul class="space-y-2">
                         <li><strong>Identidad:</strong> Juan José Molina Pérez</li>
                         <li><strong>Actividad:</strong> Consultoría de IT, DevOps/SRE y Formación técnica</li>
@@ -153,7 +165,7 @@
                 </section>
 
                 <section>
-                    <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-4">2. Datos Recopilados</h2>
+                    <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-4">2. Datos recopilados</h2>
                     <p>
                         A través de este sitio web únicamente se recopilan los datos personales que el usuario introduce voluntariamente en el formulario de contacto:
                     </p>
@@ -165,7 +177,7 @@
                 </section>
 
                 <section>
-                    <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-4">3. Finalidad del Tratamiento</h2>
+                    <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-4">3. Finalidad del tratamiento</h2>
                     <p>
                         Los datos facilitados serán utilizados exclusivamente para:
                     </p>
@@ -179,21 +191,21 @@
                 </section>
 
                 <section>
-                    <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-4">4. Legitimación del Tratamiento</h2>
+                    <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-4">4. Legitimación del tratamiento</h2>
                     <p>
                         La base jurídica que legitima el tratamiento de tus datos es el <strong>consentimiento explícito</strong> del interesado, el cual se otorga al marcar la casilla de aceptación y enviar el formulario de contacto de manera voluntaria.
                     </p>
                 </section>
 
                 <section>
-                    <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-4">5. Conservación de los Datos</h2>
+                    <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-4">5. Conservación de los datos</h2>
                     <p>
                         Los datos de contacto se conservarán durante el tiempo estrictamente necesario para cumplir con la consulta realizada o mantener la comunicación con el interesado. En el caso de que no se formalice una relación profesional, los mensajes y datos de contacto serán eliminados periódicamente, salvo obligación legal de conservación.
                     </p>
                 </section>
 
                 <section>
-                    <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-4">6. Destinatarios de los Datos y Transferencias</h2>
+                    <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-4">6. Destinatarios de los datos y transferencias</h2>
                     <p>
                         No se cederán datos personales a terceros, salvo obligación legal.
                     </p>
@@ -203,7 +215,7 @@
                 </section>
 
                 <section>
-                    <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-4">7. Derechos del Usuario</h2>
+                    <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-4">7. Derechos del usuario</h2>
                     <p>
                         Como usuario, tienes derecho a ejercer el control sobre tus datos personales. El RGPD te garantiza los siguientes derechos, los cuales puedes ejercer en cualquier momento:
                     </p>
@@ -221,7 +233,7 @@
             
             <div class="mt-12 pt-6 border-t border-slate-200/50 dark:border-slate-800/50">
                 <a href="index.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-xs rounded-xl hover:brightness-105 transition-all">
-                    <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span> Volver al Inicio
+                    <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span> Volver al inicio
                 </a>
             </div>
         </article>
@@ -231,7 +243,7 @@
         <div class="max-w-maxwidth mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
             <p class="text-sm text-slate-600 dark:text-slate-400">&copy; 2026 Juan José Molina Pérez. Todos los derechos reservados.</p>
             <div class="flex gap-6 text-sm">
-                <a href="privacidad.html" class="text-slate-600 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors">Política de Privacidad</a>
+                <a href="privacidad.html" class="text-slate-600 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors">Política de privacidad</a>
                 <a href="https://github.com/jmolina-dev" target="_blank" rel="noopener noreferrer"
                     class="text-slate-600 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors">GitHub</a>
                 <a href="https://www.linkedin.com/in/jmolinaperez" target="_blank" rel="noopener noreferrer"

@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function setupTheme() {
     const themeToggleBtn = document.getElementById('theme-toggle');
     const themeIcon = document.getElementById('theme-toggle-icon');
+    if (!themeToggleBtn || !themeIcon) return;
 
     // Check system preference or localStorage
     const savedTheme = localStorage.getItem('theme');
@@ -42,6 +43,7 @@ function setupMobileMenu() {
     const burgerBtn = document.getElementById('menu-burger');
     const closeBtn = document.getElementById('menu-close');
     const mobileMenu = document.getElementById('mobile-menu');
+    if (!burgerBtn || !closeBtn || !mobileMenu) return;
     const mobileMenuLinks = mobileMenu.querySelectorAll('a');
 
     const openMenu = () => {
@@ -57,6 +59,14 @@ function setupMobileMenu() {
     burgerBtn.addEventListener('click', openMenu);
     closeBtn.addEventListener('click', closeMenu);
     mobileMenuLinks.forEach(link => link.addEventListener('click', closeMenu));
+    mobileMenu.addEventListener('click', (event) => {
+        if (event.target === mobileMenu) closeMenu();
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && mobileMenu.classList.contains('opacity-100')) {
+            closeMenu();
+        }
+    });
 }
 
 // Fade in elements or highlight timeline elements when in viewport

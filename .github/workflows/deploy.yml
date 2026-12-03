@@ -34,13 +34,18 @@ jobs:
         run: |
           printf "@tailwind base;\n@tailwind components;\n@tailwind utilities;\n\n" > input.css
           cat css/style.css >> input.css
-          
+
           npx tailwindcss@3 -i input.css -o css/style.css --minify
-          
           rm input.css
-          
+
           sed -i '/cdn.tailwindcss.com/d' index.html privacidad.html blog/*.html
           sed -i '/js\/tailwind-config.js/d' index.html privacidad.html blog/*.html
+
+          mkdir -p _site
+          cp index.html privacidad.html robots.txt sitemap.xml favicon.ico favicon.svg apple-touch-icon.png _site/
+          cp -r blog css img _site/
+          mkdir -p _site/js
+          cp js/main.js _site/js/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -48,7 +53,7 @@ jobs:
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
 
       - name: Deploy to GitHub Pages
         id: deployment

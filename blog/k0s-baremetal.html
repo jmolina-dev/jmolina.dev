@@ -33,7 +33,15 @@
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
     </noscript>
     
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (t === 'light' || (!t && !window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <script src="../js/tailwind-config.js"></script>
     
     <link href="../css/style.css" rel="stylesheet"/>
@@ -74,9 +82,10 @@
         <div class="max-w-maxwidth mx-auto px-6 h-16 flex justify-between items-center">
             <a href="../index.html" class="font-serif text-xl font-bold text-gradient-primary">jmolina.dev</a>
             
-            <nav class="hidden md:flex items-center gap-7">
+            <nav class="hidden md:flex items-center gap-6">
                 <a href="../index.html#servicios" class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Servicios</a>
-                <a href="../index.html#habilidades" class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Stack técnico</a>
+                <a href="../index.html#proyectos" class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Proyectos</a>
+                <a href="../index.html#habilidades" class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Stack</a>
                 <a href="../index.html#trayectoria" class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Trayectoria</a>
                 <a href="../index.html#blog" class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Blog</a>
                 <a href="../index.html#contacto" class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Contacto</a>
@@ -86,11 +95,11 @@
             </nav>
 
             <div class="flex items-center gap-4">
-                <button id="theme-toggle" class="p-2 rounded-lg text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all">
-                    <span id="theme-toggle-icon" class="material-symbols-outlined text-2xl">light_mode</span>
+                <button id="theme-toggle" type="button" aria-label="Cambiar tema claro u oscuro" class="p-2 rounded-lg text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all">
+                    <span id="theme-toggle-icon" class="material-symbols-outlined text-2xl" aria-hidden="true">light_mode</span>
                 </button>
-                <button id="menu-burger" class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50">
-                    <span class="material-symbols-outlined text-2xl">menu</span>
+                <button id="menu-burger" type="button" aria-label="Abrir menú de navegación" class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50">
+                    <span class="material-symbols-outlined text-2xl" aria-hidden="true">menu</span>
                 </button>
             </div>
         </div>
@@ -122,7 +131,7 @@
                 </div>
 
                 <h1 class="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-slate-800 dark:text-slate-100 leading-tight mb-6">
-                    Clúster Kubernetes Bare-Metal: AlmaLinux 10, k0s y Cilium (Single-Node)
+                    Clúster Kubernetes bare-metal: AlmaLinux 10, k0s y Cilium (single-node)
                 </h1>
 
                 <div class="flex items-center gap-4 border-y border-slate-200/60 dark:border-slate-800/50 py-4">
@@ -131,33 +140,33 @@
                     </div>
                     <div>
                         <div class="font-semibold text-sm text-slate-800 dark:text-slate-200">Juan José Molina</div>
-                        <div class="text-xs text-slate-600 dark:text-slate-400">Publicado el 18 de Junio, 2026</div>
+                        <div class="text-xs text-slate-600 dark:text-slate-400">Publicado el 18 de junio, 2026</div>
                     </div>
                 </div>
             </div>
 
             <div class="max-w-3xl mx-auto">
                 <p class="text-lg text-slate-700 dark:text-slate-300 leading-relaxed mb-6 font-medium">
-                    Esta guía documenta el despliegue directo de un clúster Kubernetes de un solo nodo para producción en un servidor bare-metal. El stack técnico utiliza AlmaLinux 10, k0s, Cilium eBPF y Traefik, priorizando la eficiencia de recursos y el aislamiento de seguridad.
+                    Guía paso a paso para levantar un clúster Kubernetes de un solo nodo en un servidor bare-metal con AlmaLinux 10, k0s, Cilium (eBPF sin kube-proxy) y Traefik detrás de Cloudflare.
                 </p>
 
                 <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-100 mt-8 mb-4">
-                    ¿Por qué tiene sentido este setup en Bare-Metal?
+                    ¿Por qué montar este stack en bare-metal?
                 </h3>
                 <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    A diferencia de los entornos cloud administrados (como EKS, GKE o AKS), desplegar en un servidor dedicado (Hetzner, OVH, etc.) elimina el sobrecoste de facturación por recursos virtualizados, balanceadores de carga físicos y cargos por transferencia de datos. Por una fracción del coste, tienes acceso al 100% del rendimiento del hardware real (CPU, RAM de baja latencia y discos NVMe locales).
+                    Frente a un Kubernetes gestionado en nube pública (EKS, GKE o AKS), un servidor dedicado en proveedores como Hetzner u OVH elimina el coste del plano de control, de los balanceadores de carga gestionados y buena parte de la factura de tráfico saliente. Por una fracción del presupuesto tienes CPU dedicada, RAM y discos NVMe locales.
                 </p>
                 <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Sin embargo, operar sin un proveedor cloud significa que no contamos con automatizaciones a nivel de hipervisor: nosotros somos responsables de la seguridad perimetral, la persistencia, el enrutamiento de red y la negociación de certificados.
+                    A cambio, no hay red gestionada ni automatizaciones de nube: el cortafuegos del host, la persistencia en disco, el enrutamiento y los certificados corren de nuestra cuenta.
                 </p>
                 <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Para resolver esto de forma eficiente y segura, implementamos este diseño tecnológico integrado:
+                    Cada pieza de este montaje resuelve una de esas partes sin añadir más complejidad de la necesaria:
                 </p>
                 <ul class="list-disc pl-5 space-y-3 text-slate-600 dark:text-slate-400 text-sm mb-8">
-                    <li><strong>k0s:</strong> Un motor de Kubernetes empaquetado en un único binario sin dependencias externas, reduciendo el consumo de memoria del plano de control en reposo.</li>
-                    <li><strong>Cilium CNI (eBPF sin Kube-Proxy):</strong> Sustituimos las ineficientes y masivas tablas de traducción de red de Linux (iptables) de kube-proxy por programas eBPF ejecutados directamente en el kernel de Linux. Esto optimiza el procesamiento de paquetes, reduce el uso de CPU a cero y permite una observabilidad extrema del tráfico.</li>
-                    <li><strong>Traefik en hostNetwork (Hardened):</strong> En bare-metal no hay un "LoadBalancer virtual". Enlazar el Ingress Controller directamente a la red física (<code>hostNetwork: true</code>) ofrece el máximo rendimiento de red libre de traducciones complejas de eBPF. Para asegurar este punto de entrada expuesto, lo forzamos a ejecutarse sin privilegios de root (non-root) en puertos no privilegiados, y delegamos la escucha estándar del puerto 80/443 a reglas a nivel del firewall del host.</li>
-                    <li><strong>Hardening perimetral con Cloudflare IPs:</strong> Blindamos el puerto web físico del servidor dedicándole una zona de cortafuegos que bloquea cualquier petición HTTP/HTTPS que no provenga de los servidores oficiales de Cloudflare. Cualquier atacante externo que escanee o intente atacar nuestra IP física encontrará los puertos cerrados, forzando a que todo el tráfico legítimo sea filtrado, inspeccionado por el WAF y mitigado contra ataques DDoS por el borde perimetral de Cloudflare de forma gratuita.</li>
+                    <li><strong>k0s:</strong> distribución de Kubernetes en un único binario sin dependencias externas del sistema, con menor consumo de memoria en reposo para el plano de control.</li>
+                    <li><strong>Cilium CNI (eBPF sin kube-proxy):</strong> sustituye el encaminamiento basado en reglas lineales de <code>iptables</code> de kube-proxy por programas eBPF en el kernel de Linux. En un nodo único no vas a notar un milagro en CPU con pocos servicios, pero simplifica la pila de red, escala mejor al crecer el número de servicios y da soporte directo para <code>NetworkPolicy</code> avanzadas y observabilidad con Hubble.</li>
+                    <li><strong>Traefik en <code>hostNetwork</code> sin root:</strong> en bare-metal no existe un <code>LoadBalancer</code> externo por defecto. Publicar el Ingress Controller en la red del host (<code>hostNetwork: true</code>) evita una capa extra de NAT y preserva el tráfico directo. Para no ejecutarlo como root en puertos privilegiados, escucha en <code>8000</code> y <code>8443</code> como usuario sin privilegios y <code>firewalld</code> redirige <code>80 -&gt; 8000</code> y <code>443 -&gt; 8443</code>.</li>
+                    <li><strong>Perímetro cerrado a las IPs de Cloudflare:</strong> una zona dedicada en <code>firewalld</code> acepta peticiones HTTP/HTTPS únicamente desde los rangos oficiales de Cloudflare. Así evitamos que escáneres o tráfico directo a la IP pública del servidor se salten el proxy y el WAF.</li>
                 </ul>
 
                 <div class="bg-amber-500/10 border-l-4 border-amber-500 p-6 rounded-r-xl my-8">
@@ -166,29 +175,29 @@
                         <div>
                             <h4 class="font-serif text-lg font-bold text-amber-800 dark:text-amber-300 mb-2">Consideraciones multi-nodo</h4>
                             <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
-                                La arquitectura detallada a continuación está estrictamente diseñada para un único servidor físico. Si requieres escalar a múltiples nodos, la topología cambia:
+                                Esta configuración está pensada para un único servidor físico. Si más adelante pasas a varios nodos, cambian tres cosas:
                             </p>
                             <ul class="list-disc pl-5 space-y-2 text-slate-600 dark:text-slate-400 text-sm">
-                                <li><strong>Roles:</strong> El manifiesto de infraestructura (k0sctl.yaml) debe separar las máquinas físicas asignando roles de <em>controller</em> (plano de control ciego) y <em>worker</em> (nodos de ejecución).</li>
-                                <li><strong>Red de Pods:</strong> Cilium necesitará establecer túneles (Geneve/VXLAN) o habilitar el enrutamiento nativo con BGP para que los pods de diferentes nodos físicos puedan verse entre sí.</li>
-                                <li><strong>Entrada de Tráfico:</strong> No puedes usar hostPort ni hostNetwork en Traefik sin consideraciones complejas si tienes varios nodos. Deberás configurar un anuncio L2 o BGP (nativamente con Cilium o añadiendo MetalLB) para aprovisionar IPs externas a servicios de tipo LoadBalancer.</li>
+                                <li><strong>Roles:</strong> en <code>k0sctl.yaml</code> tendrás que separar los nodos entre <em>controller</em> (plano de control dedicado) y <em>worker</em> (nodos de carga), idealmente con 3 controladores para alta disponibilidad de etcd.</li>
+                                <li><strong>Red entre nodos:</strong> Cilium necesitará encapsulación (VXLAN/Geneve) o enrutamiento nativo (por ejemplo con BGP) para conectar pods alojados en máquinas distintas.</li>
+                                <li><strong>Entrada de tráfico:</strong> con varios nodos conviene usar un <code>DaemonSet</code> o anunciar IPs de tipo <code>LoadBalancer</code> mediante Cilium L2/BGP o MetalLB, además de sustituir el almacenamiento local por un volumen replicado o compartido (Longhorn, Ceph o NFS).</li>
                             </ul>
                         </div>
                     </div>
                 </div>
 
                 <h2 class="font-serif text-2xl font-bold text-slate-800 dark:text-slate-100 mt-12 mb-6 border-b border-slate-200/60 dark:border-slate-800/50 pb-2">
-                    1. Seguridad perimetral, Sysctl y CNI (hardening)
+                    1. Cortafuegos, parámetros de kernel (sysctl) y red base
                 </h2>
                 <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    En un clúster de un solo nodo sin un firewall físico dedicado, la seguridad recae en el kernel de Linux. AlmaLinux 10 utiliza nftables. Implementaremos firewalld para definir las reglas de acceso iniciales y habilitaremos la configuración Sysctl necesaria para el correcto enrutamiento eBPF de Cilium.
+                    Sin un cortafuegos perimetral por delante del servidor, el filtrado depende del propio sistema operativo. AlmaLinux 10 usa <code>nftables</code> por debajo; configuraremos <code>firewalld</code> para dejar abierto solo lo imprescindible y ajustaremos <code>sysctl</code> para que el reenvío de paquetes y Cilium funcionen sin descartes.
                 </p>
 
                 <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-100 mt-8 mb-4">
-                    Paso A: Configuración de Parámetros de Kernel (Sysctl)
+                    Paso A: parámetros de kernel (sysctl)
                 </h3>
                 <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Para que Cilium gestione el tráfico sin kube-proxy, el kernel debe permitir el reenvío de paquetes IPv4 y configurar el filtro de ruta inversa en modo laxo (rp_filter = 2) para permitir que eBPF maneje paquetes de forma asimétrica sin que el kernel los descarte. Crea el archivo <code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1.5 py-0.5 rounded font-mono text-sm font-semibold">/etc/sysctl.d/99-kubernetes.conf</code>:
+                    El kernel debe reenviar paquetes IPv4/IPv6 y tener el filtro de ruta inversa en modo laxo (<code>rp_filter = 2</code>) para que el enrutamiento asimétrico con eBPF no descarte tráfico válido. Crea el archivo <code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1.5 py-0.5 rounded font-mono text-sm font-semibold">/etc/sysctl.d/99-kubernetes.conf</code>:
                 </p>
 
                 <div class="relative group my-6">
@@ -221,13 +230,13 @@ net.ipv4.conf.default.rp_filter = 2</code></pre>
                 </div>
 
                 <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-100 mt-8 mb-4">
-                    Paso B: Resolver el conflicto "no route to host" entre CNI y Firewalld
+                    Paso B: evitar el error "no route to host" entre Cilium y firewalld
                 </h3>
                 <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Por defecto, Cilium gestiona su propio rango CIDR interno para Pods y Servicios. Si <code>firewalld</code> está activo con su configuración por defecto, bloqueará el tráfico interno del clúster que viaja al API Server (habitualmente puerto 6443 o IP virtual 10.96.0.1), lanzando el clásico error de los pods de sistema: <code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1 py-0.5 rounded font-mono text-sm">dial tcp 10.96.0.1:443: connect: no route to host</code>.
+                    Con la configuración por defecto de <code>firewalld</code>, los paquetes que salen de los pods hacia el API Server (puerto <code>6443</code> o IP de servicio <code>10.96.0.1</code>) suelen quedar rechazados con el clásico <code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1 py-0.5 rounded font-mono text-sm">dial tcp 10.96.0.1:443: connect: no route to host</code>.
                 </p>
                 <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Para solucionarlo de forma segura sin deshabilitar el firewall del host ni habilitar rangos gigantescos (/8) que expongan tu servidor a otros clientes del centro de datos, confiamos estrictamente en las interfaces de Cilium y en la subred de pods real:
+                    En <code>firewalld</code> no conviene usar comodines de interfaz estilo <code>iptables</code> (<code>lxc+</code> no hace coincidencia de prefijo en <code>firewalld</code>). Lo más limpio en AlmaLinux 10 es incluir en la zona <code>trusted</code> exactamente los dos CIDRs internos del clúster (pods y servicios) y permitir el puerto <code>6443</code> únicamente a los pods y a tu IP de administración (o acceder mediante túnel SSH en lugar de abrir el <code>6443</code> a tu IP fija):
                 </p>
 
                 <div class="relative group my-6">
@@ -238,26 +247,22 @@ net.ipv4.conf.default.rp_filter = 2</code></pre>
                         </button>
                     </div>
                     <pre class="bg-[#0b0f19] text-[#e2e8f0] rounded-xl p-6 overflow-x-auto font-mono text-sm leading-relaxed border border-slate-800"><code class="block font-mono"><span class="text-slate-500"># Instalar y activar firewalld</span>
-sudo dnf install firewalld
+sudo dnf install -y firewalld
 sudo systemctl enable --now firewalld
 
-<span class="text-slate-500"># Exponer estrictamente SSH</span>
+<span class="text-slate-500"># Dejar SSH habilitado en la zona pública</span>
 sudo firewall-cmd --zone=public --add-service=ssh --permanent
 
-<span class="text-slate-500"># Bloquear el acceso público al API de Kubernetes (6443)</span>
-sudo firewall-cmd --zone=public --remove-port=6443/tcp --permanent
-
-<span class="text-slate-500"># Opción A (Recomendado): Confiar en las interfaces de red de Cilium</span>
-sudo firewall-cmd --zone=trusted --add-interface=cilium_host --permanent
-sudo firewall-cmd --zone=trusted --add-interface=cilium_net --permanent
-sudo firewall-cmd --zone=trusted --add-interface=lxc+ --permanent
-
-<span class="text-slate-500"># Opción B (Alternativa): Confiar en los CIDRs reales de Pods (10.244.0.0/16) y Services (10.96.0.0/12)</span>
+<span class="text-slate-500"># Confiar únicamente en los CIDRs reales de pods (10.244.0.0/16) y servicios (10.96.0.0/12)</span>
 sudo firewall-cmd --zone=trusted --add-source=10.244.0.0/16 --permanent
 sudo firewall-cmd --zone=trusted --add-source=10.96.0.0/12 --permanent
 
-<span class="text-slate-500"># Permitir a la subred de Pods el acceso al puerto del API Server en la máquina física</span>
+<span class="text-slate-500"># Permitir que los pods lleguen al API Server (6443) en el host</span>
 sudo firewall-cmd --zone=public --add-rich-rule='rule family="ipv4" source address="10.244.0.0/16" port port="6443" protocol="tcp" accept' --permanent
+
+<span class="text-slate-500"># Para operar con kubectl/cilium desde tu portátil: abre 6443 solo a tu IP fija</span>
+<span class="text-slate-500"># (alternativa recomendada si tu IP cambia: omite esta regla y usa un túnel SSH -L 6443:127.0.0.1:6443)</span>
+sudo firewall-cmd --zone=public --add-rich-rule='rule family="ipv4" source address="&lt;TU_IP_ADMIN&gt;/32" port port="6443" protocol="tcp" accept' --permanent
 
 sudo firewall-cmd --reload</code></pre>
                 </div>
@@ -294,13 +299,10 @@ sudo systemctl enable --now fail2ban</code></pre>
                     2. Despliegue declarativo con k0sctl
                 </h2>
                 <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Define la infraestructura como código (IaC) para evitar la configuración manual por SSH. Usaremos k0sctl para inyectar k0s.
+                    Usaremos <code>k0sctl</code> desde nuestra máquina local para instalar y versionar el clúster de forma reproducible. Para que Cilium tome el control completo de la red sin solaparse con <code>kube-proxy</code>, fijamos <code>provider: custom</code> y deshabilitamos <code>kubeProxy</code> dentro de <code>spec.network</code>.
                 </p>
                 <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Para que Cilium funcione de manera óptima sin interferencias de iptables clásicas, deshabilitaremos por completo kube-proxy y el proveedor de red por defecto de k0s.
-                </p>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Crea el archivo <code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1.5 py-0.5 rounded font-mono text-sm font-semibold">k0sctl.yaml</code> en tu máquina local:
+                    Crea el archivo <code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1.5 py-0.5 rounded font-mono text-sm font-semibold">k0sctl.yaml</code> en tu equipo:
                 </p>
 
                 <div class="relative group my-6">
@@ -324,17 +326,19 @@ sudo systemctl enable --now fail2ban</code></pre>
     <span class="text-teal-400">role</span>: single
   <span class="text-teal-400">k0s</span>:
     <span class="text-teal-400">config</span>:
+      <span class="text-teal-400">apiVersion</span>: k0s.k0sproject.io/v1beta1
+      <span class="text-teal-400">kind</span>: ClusterConfig
       <span class="text-teal-400">spec</span>:
         <span class="text-teal-400">network</span>:
           <span class="text-teal-400">provider</span>: custom
           <span class="text-teal-400">podCIDR</span>: 10.244.0.0/16
           <span class="text-teal-400">serviceCIDR</span>: 10.96.0.0/12
-        <span class="text-teal-400">kubeProxy</span>:
-          <span class="text-teal-400">disabled</span>: true</code></pre>
+          <span class="text-teal-400">kubeProxy</span>:
+            <span class="text-teal-400">disabled</span>: true</code></pre>
                 </div>
 
                 <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Ejecuta el despliegue desde tu terminal:
+                    Aplica el manifiesto y extrae el <code>kubeconfig</code> en local para que <code>kubectl</code>, <code>helm</code> y la CLI de Cilium puedan conectar:
                 </p>
 
                 <div class="relative group my-6">
@@ -344,7 +348,10 @@ sudo systemctl enable --now fail2ban</code></pre>
                             <span>Copiar</span>
                         </button>
                     </div>
-                    <pre class="bg-[#0b0f19] text-[#e2e8f0] rounded-xl p-6 overflow-x-auto font-mono text-sm leading-relaxed border border-slate-800"><code class="block font-mono">k0sctl apply --config k0sctl.yaml</code></pre>
+                    <pre class="bg-[#0b0f19] text-[#e2e8f0] rounded-xl p-6 overflow-x-auto font-mono text-sm leading-relaxed border border-slate-800"><code class="block font-mono">k0sctl apply --config k0sctl.yaml
+mkdir -p ~/.kube
+k0sctl kubeconfig --config k0sctl.yaml &gt; ~/.kube/config
+chmod 600 ~/.kube/config</code></pre>
                 </div>
 
                 <h2 class="font-serif text-2xl font-bold text-slate-800 dark:text-slate-100 mt-12 mb-6 border-b border-slate-200/60 dark:border-slate-800/50 pb-2">
@@ -458,10 +465,10 @@ sudo firewall-cmd --reload</code></pre>
                 </div>
 
                 <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Por otra parte, si el dominio del servidor está detrás del proxy de <strong>Cloudflare</strong> (nube naranja activa), el reto SSL por defecto de Let's Encrypt (<code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1 py-0.5 rounded font-mono text-sm">tlschallenge</code> / TLS-ALPN-01) fallará por la terminación TLS en el proxy. Configuramos el resolvedor para validar por HTTP en el puerto 80 (8000 en el contenedor) usando <code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1 py-0.5 rounded font-mono text-sm font-semibold">httpchallenge</code>.
+                    Si el dominio está detrás del proxy de <strong>Cloudflare</strong> (nube naranja activa), el reto TLS-ALPN-01 por defecto (<code>tlschallenge</code>) falla porque Cloudflare termina la conexión TLS en su borde. Usando <code>httpchallenge</code> en el puerto <code>80</code> (<code>8000</code> en el contenedor) funciona siempre que Cloudflare no bloquee <code>/.well-known/acme-challenge/</code>; como alternativa todavía más limpia detrás de proxy naranja puedes usar el reto <code>dnsChallenge</code> con un token API de Cloudflare.
                 </p>
                 <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Crea el archivo <code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1.5 py-0.5 rounded font-mono text-sm font-semibold">traefik-values.yaml</code>:
+                    Crea el archivo <code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1.5 py-0.5 rounded font-mono text-sm font-semibold">traefik-values.yaml</code> respetando el esquema del chart oficial <code>traefik/traefik</code> (<code>hostNetwork</code>, <code>dnsPolicy</code>, <code>podSecurityContext</code>, <code>securityContext</code> y <code>ports</code> en la raíz):
                 </p>
 
                 <div class="relative group my-6">
@@ -471,29 +478,35 @@ sudo firewall-cmd --reload</code></pre>
                             <span>Copiar</span>
                         </button>
                     </div>
-                    <pre class="bg-[#0b0f19] text-[#e2e8f0] rounded-xl p-6 overflow-x-auto font-mono text-sm leading-relaxed border border-slate-800"><code class="block font-mono"><span class="text-teal-400">deployment</span>:
-  <span class="text-teal-400">hostNetwork</span>: true
-  <span class="text-teal-400">dnsPolicy</span>: ClusterFirstWithHostNet
-  <span class="text-teal-400">securityContext</span>:
-    <span class="text-teal-400">runAsNonRoot</span>: true
-    <span class="text-teal-400">runAsUser</span>: 65532
-    <span class="text-teal-400">runAsGroup</span>: 65532
-    <span class="text-teal-400">allowPrivilegeEscalation</span>: false
-    <span class="text-teal-400">readOnlyRootFilesystem</span>: true
+                    <pre class="bg-[#0b0f19] text-[#e2e8f0] rounded-xl p-6 overflow-x-auto font-mono text-sm leading-relaxed border border-slate-800"><code class="block font-mono"><span class="text-teal-400">hostNetwork</span>: true
+<span class="text-teal-400">dnsPolicy</span>: ClusterFirstWithHostNet
+
+<span class="text-teal-400">podSecurityContext</span>:
+  <span class="text-teal-400">runAsNonRoot</span>: true
+  <span class="text-teal-400">runAsUser</span>: 65532
+  <span class="text-teal-400">runAsGroup</span>: 65532
+  <span class="text-teal-400">fsGroup</span>: 65532
+
+<span class="text-teal-400">securityContext</span>:
+  <span class="text-teal-400">allowPrivilegeEscalation</span>: false
+  <span class="text-teal-400">readOnlyRootFilesystem</span>: true
+  <span class="text-teal-400">capabilities</span>:
+    <span class="text-teal-400">drop</span>: [ALL]
 
 <span class="text-teal-400">service</span>:
   <span class="text-teal-400">type</span>: ClusterIP
-  <span class="text-teal-400">ports</span>:
-    <span class="text-teal-400">web</span>:
-      <span class="text-teal-400">port</span>: 8000
-      <span class="text-teal-400">expose</span>:
-        <span class="text-teal-400">default</span>: true
-      <span class="text-teal-400">exposedPort</span>: 80
-    <span class="text-teal-400">websecure</span>:
-      <span class="text-teal-400">port</span>: 8443
-      <span class="text-teal-400">expose</span>:
-        <span class="text-teal-400">default</span>: true
-      <span class="text-teal-400">exposedPort</span>: 443
+
+<span class="text-teal-400">ports</span>:
+  <span class="text-teal-400">web</span>:
+    <span class="text-teal-400">port</span>: 8000
+    <span class="text-teal-400">expose</span>:
+      <span class="text-teal-400">default</span>: true
+    <span class="text-teal-400">exposedPort</span>: 80
+  <span class="text-teal-400">websecure</span>:
+    <span class="text-teal-400">port</span>: 8443
+    <span class="text-teal-400">expose</span>:
+      <span class="text-teal-400">default</span>: true
+    <span class="text-teal-400">exposedPort</span>: 443
 
 <span class="text-teal-400">persistence</span>:
   <span class="text-teal-400">enabled</span>: true
@@ -507,6 +520,10 @@ sudo firewall-cmd --reload</code></pre>
   - "--certificatesresolvers.letsencrypt.acme.email=admin@tudominio.com"
   - "--certificatesresolvers.letsencrypt.acme.storage=/data/acme.json"</code></pre>
                 </div>
+
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                    <em>Nota sobre permisos con <code>local-path-provisioner</code>:</em> los volúmenes <code>hostPath</code> no siempre aplican <code>fsGroup</code> al directorio recién creado. Si Traefik registra <code>permission denied</code> al escribir <code>/data/acme.json</code>, ajusta el propietario del directorio del PVC en el host a <code>65532:65532</code> o añade un <code>initContainer</code> breve que ejecute <code>chown 65532:65532 /data</code>.
+                </p>
 
                 <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
                     Aplica la configuración vía Helm:
@@ -532,10 +549,10 @@ helm upgrade --install traefik traefik/traefik -n kube-system -f traefik-values.
                 </p>
 
                 <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-100 mt-8 mb-4">
-                    Paso A: Configurar el filtro de IPs oficiales de Cloudflare en Firewalld
+                    Paso A: filtrar las IPs oficiales de Cloudflare en firewalld
                 </h3>
                 <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Crearemos una zona de firewalld dedicada exclusivamente a Cloudflare, agregaremos sus rangos CIDR públicos dinámicamente y eliminaremos el acceso libre general a HTTP/HTTPS de la zona pública.
+                    Creamos una zona de <code>firewalld</code> dedicada a Cloudflare, cargamos tanto sus rangos IPv4 como IPv6 y retiramos HTTP/HTTPS y las redirecciones de la zona pública general. Una vez emitido el certificado de Let's Encrypt, conviene fijar el modo SSL/TLS de Cloudflare en <strong>Full (Strict)</strong>.
                 </p>
 
                 <div class="relative group my-6">
@@ -549,12 +566,12 @@ helm upgrade --install traefik traefik/traefik -n kube-system -f traefik-values.
 sudo firewall-cmd --new-zone=cloudflare --permanent
 sudo firewall-cmd --reload
 
-<span class="text-slate-500"># 2. Agregar los rangos IPv4 oficiales de Cloudflare a la zona</span>
-for ip in $(curl -s https://www.cloudflare.com/ips-v4); do
+<span class="text-slate-500"># 2. Agregar los rangos IPv4 e IPv6 oficiales de Cloudflare a la zona</span>
+for ip in $(curl -fsS https://www.cloudflare.com/ips-v4) $(curl -fsS https://www.cloudflare.com/ips-v6); do
   sudo firewall-cmd --zone=cloudflare --add-source="$ip" --permanent
 done
 
-<span class="text-slate-500"># 3. Habilitar la redirección interna de puertos (80->8000, 443->8443) en la nueva zona</span>
+<span class="text-slate-500"># 3. Habilitar la redirección interna de puertos (80-&gt;8000, 443-&gt;8443) en la nueva zona</span>
 sudo firewall-cmd --zone=cloudflare --add-forward-port=port=80:proto=tcp:toport=8000 --permanent
 sudo firewall-cmd --zone=cloudflare --add-forward-port=port=443:proto=tcp:toport=8443 --permanent
 
@@ -570,36 +587,36 @@ sudo firewall-cmd --reload</code></pre>
                 </div>
 
                 <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-100 mt-8 mb-4">
-                    Paso B: Evitar errores de TLS en subdominios anidados (segundo nivel)
+                    Paso B: evitar errores TLS en subdominios de segundo nivel
                 </h3>
                 <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Si tu servicio utiliza subdominios anidados como <code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1 py-0.5 rounded font-mono text-sm">preprod.app.tudominio.com</code>, te encontrarás con el error <code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1 py-0.5 rounded font-mono text-sm text-rose-600 dark:text-rose-400">ERR_SSL_VERSION_OR_CIPHER_MISMATCH</code>.
+                    Si publicas subdominios anidados como <code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1 py-0.5 rounded font-mono text-sm">preprod.app.tudominio.com</code>, el navegador devolverá <code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1 py-0.5 rounded font-mono text-sm text-rose-600 dark:text-rose-400">ERR_SSL_VERSION_OR_CIPHER_MISMATCH</code>.
                 </p>
                 <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Esto ocurre porque el SSL Universal gratuito de Cloudflare solo cubre el dominio raíz (<code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1 py-0.5 rounded font-mono text-sm">tudominio.com</code>) y un único nivel comodín (<code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1 py-0.5 rounded font-mono text-sm">*.tudominio.com</code>). Para solucionarlo de manera gratuita, debemos <strong>aplanar los subdominios</strong> a un solo nivel utilizando guiones de separación en lugar de puntos adicionales:
+                    El certificado Universal gratuito de Cloudflare solo cubre el dominio raíz (<code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1 py-0.5 rounded font-mono text-sm">tudominio.com</code>) y un único nivel comodín (<code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1 py-0.5 rounded font-mono text-sm">*.tudominio.com</code>). Para evitarlo sin pagar el complemento de certificados avanzados, basta con aplanar el nombre usando guiones:
                 </p>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
                     <div class="p-4 bg-rose-500/10 border border-rose-500/30 rounded-xl">
-                        <span class="text-xs font-bold text-rose-500 uppercase tracking-wider block mb-1">Estructura Inválida</span>
+                        <span class="text-xs font-bold text-rose-500 uppercase tracking-wider block mb-1">Estructura inválida</span>
                         <span class="font-mono text-slate-800 dark:text-slate-200 font-bold block">preprod.app.tudominio.com</span>
-                        <span class="text-xs text-slate-500 dark:text-slate-400 mt-1 block">Requiere un plan de Cloudflare de pago (Advanced Certificate Manager) para el segundo nivel.</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 mt-1 block">Requiere Advanced Certificate Manager de pago para cubrir el segundo nivel.</span>
                     </div>
                     <div class="p-4 bg-teal-500/10 border border-teal-500/30 rounded-xl">
-                        <span class="text-xs font-bold text-teal-500 uppercase tracking-wider block mb-1">Estructura Válida (Gratuita)</span>
+                        <span class="text-xs font-bold text-teal-500 uppercase tracking-wider block mb-1">Estructura válida (gratuita)</span>
                         <span class="font-mono text-slate-800 dark:text-slate-200 font-bold block">preprod-app.tudominio.com</span>
                         <span class="text-xs text-slate-500 dark:text-slate-400 mt-1 block">Cubierto directamente por el comodín gratuito *.tudominio.com.</span>
                     </div>
                 </div>
 
                 <h2 class="font-serif text-2xl font-bold text-slate-800 dark:text-slate-100 mt-12 mb-6 border-b border-slate-200/60 dark:border-slate-800/50 pb-2">
-                    7. Despliegue de Ingress parametrizado
+                    7. Plantilla Helm de Ingress con certresolver
                 </h2>
                 <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Finalmente, al definir el recurso <code>Ingress</code> en Kubernetes, hay un comportamiento de Traefik crucial a tener en cuenta: <strong>si declaras el campo <code>secretName</code> en la especificación TLS del Ingress, Traefik asumirá que gestionas tú mismo los certificados de forma manual</strong> y desactivará por completo su resolvedor Let's Encrypt automático, arrojando errores del tipo <code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1 py-0.5 rounded font-mono text-sm text-rose-600 dark:text-rose-400">secret does not exist</code>.
+                    Al declarar un <code>Ingress</code> con Traefik hay un detalle fácil de pasar por alto: <strong>si rellenas <code>secretName</code> dentro de <code>spec.tls</code>, Traefik intenta cargar ese <code>Secret</code> de Kubernetes</strong> en lugar de usar el <code>certresolver</code> de Let's Encrypt, y si el secreto no existe falla con <code class="bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1 py-0.5 rounded font-mono text-sm text-rose-600 dark:text-rose-400">secret does not exist</code>.
                 </p>
                 <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    A continuación, se muestra una plantilla de Ingress Helm correcta que automatiza el aprovisionamiento omitiendo condicionalmente <code>secretName</code> cuando el resolvedor automático está configurado:
+                    Si despliegas tus aplicaciones con un chart de Helm propio (<code>templates/ingress.yaml</code>), puedes dejar <code>secretName</code> condicional para que solo se incluya cuando no uses resolvedor automático:
                 </p>
 
                 <div class="relative group my-6">
@@ -644,8 +661,8 @@ sudo firewall-cmd --reload</code></pre>
                   <span class="text-teal-400">number</span>: 8080</code></pre>
                 </div>
 
-                <p class="text-lg text-slate-700 dark:text-slate-300 leading-relaxed mt-12 mb-12">
-                    Con este diseño, el clúster bare-metal no es solo una instalación de laboratorio, sino una arquitectura de producción de alto rendimiento con eBPF puro, seguridad non-root blindada, y enrutamiento certificado y protegido contra escaneos directos gracias al perímetro de Cloudflare.
+                <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed mt-12 mb-12">
+                    Con esto queda montado un nodo Kubernetes completo y mantenible sobre hardware dedicado: red eBPF con Cilium, almacenamiento dinámico local, Traefik sin privilegios de root y puertos web restringidos únicamente a Cloudflare. Recuerda incluir en tus tareas periódicas la actualización de la lista de IPs de Cloudflare y las copias de seguridad externas de los volúmenes en <code>/opt/local-path-provisioner</code>.
                 </p>
             </div>
         </article>
@@ -655,7 +672,7 @@ sudo firewall-cmd --reload</code></pre>
         <div class="max-w-maxwidth mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
             <p class="text-sm text-slate-600 dark:text-slate-400">&copy; 2026 Juanjo Molina. Todos los derechos reservados.</p>
             <div class="flex gap-6 text-sm">
-                <a href="../privacidad.html" class="text-slate-600 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors">Política de Privacidad</a>
+                <a href="../privacidad.html" class="text-slate-600 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors">Política de privacidad</a>
                 <a href="https://github.com/jmolina-dev" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors">GitHub</a>
                 <a href="https://www.linkedin.com/in/jmolinaperez" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors">LinkedIn</a>
             </div>
@@ -667,13 +684,14 @@ sudo firewall-cmd --reload</code></pre>
             <div>
                 <div class="flex justify-between items-center mb-12">
                     <span class="font-serif text-xl font-bold text-gradient-primary">jmolina.dev</span>
-                    <button id="menu-close" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
-                        <span class="material-symbols-outlined text-2xl">close</span>
+                    <button id="menu-close" type="button" aria-label="Cerrar menú de navegación" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <span class="material-symbols-outlined text-2xl" aria-hidden="true">close</span>
                     </button>
                 </div>
                 <nav class="flex flex-col gap-6">
                     <a href="../index.html#servicios" class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-teal-500">Servicios</a>
-                    <a href="../index.html#habilidades" class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-teal-500">Stack técnico</a>
+                    <a href="../index.html#proyectos" class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-teal-500">Proyectos</a>
+                    <a href="../index.html#habilidades" class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-teal-500">Stack</a>
                     <a href="../index.html#trayectoria" class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-teal-500">Trayectoria</a>
                     <a href="../index.html#blog" class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-teal-500">Blog</a>
                     <a href="../index.html#contacto" class="text-lg font-bold text-slate-700 dark:text-slate-200 hover:text-teal-500">Contacto</a>
