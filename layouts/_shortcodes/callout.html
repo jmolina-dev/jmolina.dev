@@ -3,7 +3,7 @@
 {{- if eq $type "warning" -}}
 <div class="bg-amber-500/10 border-l-4 border-amber-500 p-6 rounded-r-xl my-8">
     <div class="flex gap-4">
-        <span class="material-symbols-outlined text-amber-500 text-3xl select-none shrink-0" aria-hidden="true">warning</span>
+        {{- partial "icon.html" (dict "name" "warning" "class" "text-amber-500 text-3xl select-none shrink-0") -}}
         <div>
             {{- with $title }}
             <h4 class="font-serif text-lg font-bold text-amber-800 dark:text-amber-300 mb-2 mt-0">{{ . }}</h4>
@@ -17,7 +17,7 @@
 {{- else -}}
 <div class="bg-teal-500/5 border-l-4 border-teal-500 p-6 rounded-r-xl my-6">
     <div class="flex gap-4">
-        <span class="material-symbols-outlined text-teal-600 dark:text-teal-400 text-2xl select-none shrink-0" aria-hidden="true">info</span>
+        {{- partial "icon.html" (dict "name" "info" "class" "text-teal-600 dark:text-teal-400 text-2xl select-none shrink-0") -}}
         <div>
             {{- with $title }}
             <h4 class="font-serif text-base text-slate-800 dark:text-slate-100 font-bold mb-1 mt-0">{{ . }}</h4>

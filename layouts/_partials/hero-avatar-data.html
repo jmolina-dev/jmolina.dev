@@ -1,0 +1,9 @@
+{{- $img := resources.Get "img/avatar.jpg" -}}
+{{- $w256 := $img.Fill "256x256 webp photo q78 Center" -}}
+{{- $w400 := $img.Fill "400x400 webp photo q78 Center" -}}
+{{- $w512 := $img.Fill "512x512 webp photo q78 Center" -}}
+{{- $w640 := $img.Fill "640x640 webp photo q78 Center" -}}
+{{- $w800 := $img.Fill "800x800 webp photo q78 Center" -}}
+{{- $srcset := printf "%s 256w, %s 400w, %s 512w, %s 640w, %s 800w" $w256.RelPermalink $w400.RelPermalink $w512.RelPermalink $w640.RelPermalink $w800.RelPermalink -}}
+{{- $sizes := "(min-width: 1280px) 400px, (min-width: 1024px) 360px, (min-width: 768px) 320px, (min-width: 640px) 288px, 256px" -}}
+{{- return (dict "src" $w400.RelPermalink "srcset" $srcset "sizes" $sizes "width" 400 "height" 400) -}}

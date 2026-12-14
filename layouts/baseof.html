@@ -25,6 +25,9 @@
     </main>
 
     {{- partial "footer.html" . -}}
+    {{- with resources.Get "js/main.js" | minify }}
+    <script>{{ .Content | safeJS }}</script>
+    {{- end }}
 
 </body>
 

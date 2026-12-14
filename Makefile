@@ -2,16 +2,15 @@
 
 css:
 	hugo --quiet --destination /tmp/jmolina-stats
-	npx --yes tailwindcss@3 -i assets/css/main.css -o static/css/style.css --minify
+	npx --yes tailwindcss@3 -i assets/css/main.css -o assets/css/style.min.css --minify
 	rm -rf /tmp/jmolina-stats
 
 dev: css
 	hugo server -D --disableFastRender
 
-build:
+build: css
 	rm -rf public
 	hugo --gc --minify
-	npx --yes tailwindcss@3 -i assets/css/main.css -o public/css/style.css --minify
 
 clean:
 	rm -rf public resources hugo_stats.json

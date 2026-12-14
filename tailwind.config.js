@@ -4,7 +4,7 @@ module.exports = {
     "./hugo_stats.json",
     "./layouts/**/*.html",
     "./content/**/*.md",
-    "./static/js/**/*.js"
+    "./assets/js/**/*.js"
   ],
   darkMode: "class",
   theme: {
@@ -30,8 +30,8 @@ module.exports = {
         }
       },
       fontFamily: {
-        sans: ["Hanken Grotesk", "sans-serif"],
-        serif: ["Source Serif 4", "serif"],
+        sans: ["Hanken Grotesk", "ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
+        serif: ["Source Serif 4", "Georgia", "Cambria", "serif"],
       },
       spacing: {
         maxwidth: "1140px"

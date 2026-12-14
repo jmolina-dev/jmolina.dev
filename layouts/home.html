@@ -33,7 +33,10 @@
                 </div>
                 <div id="hero-avatar-container"
                     class="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[360px] lg:h-[360px] xl:w-[400px] xl:h-[400px] aspect-square rounded-[3rem] md:rounded-[4rem] overflow-hidden border border-slate-200/50 dark:border-slate-800/50 shadow-2xl bg-slate-100 dark:bg-slate-900">
-                    <img src="/img/avatar.webp" alt="Juanjo Molina" fetchpriority="high" decoding="async"
+                    {{- $avatar := partial "hero-avatar-data.html" . }}
+                    <img src="{{ $avatar.src }}" srcset="{{ $avatar.srcset }}" sizes="{{ $avatar.sizes }}"
+                        width="{{ $avatar.width }}" height="{{ $avatar.height }}"
+                        alt="Juanjo Molina" fetchpriority="high" decoding="async"
                         class="w-full h-full object-cover transform scale-105 group-hover:scale-100 transition-transform duration-700">
                 </div>
             </div>
@@ -61,7 +64,7 @@
                 <div class="flex items-center gap-3 mb-6">
                     <div
                         class="w-12 h-12 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500 shrink-0">
-                        <span class="material-symbols-outlined text-3xl" aria-hidden="true">{{ .Params.icon | default "cloud_done" }}</span>
+                        {{- partial "icon.html" (dict "name" (.Params.icon | default "cloud_done") "class" "text-3xl") -}}
                     </div>
                     <div>
                         <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-200 group-hover:text-teal-500 dark:group-hover:text-teal-400 transition-colors">
@@ -78,7 +81,7 @@
                     {{ .Params.cardStack }}
                 </p>
                 <span class="text-xs font-semibold text-teal-600 dark:text-teal-400 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 shrink-0">
-                    Detalles <span class="material-symbols-outlined text-xs" aria-hidden="true">arrow_forward</span>
+                    Detalles {{- partial "icon.html" (dict "name" "arrow_forward" "class" "text-xs") -}}
                 </span>
             </div>
         </article>
@@ -90,7 +93,7 @@
         <div class="flex items-start gap-4 max-w-2xl">
             <div
                 class="w-10 h-10 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500 shrink-0 mt-0.5">
-                <span class="material-symbols-outlined text-2xl" aria-hidden="true">schedule</span>
+                {{- partial "icon.html" (dict "name" "schedule" "class" "text-2xl") -}}
             </div>
             <div>
                 <h3 class="font-serif text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">
@@ -133,7 +136,7 @@
                     aria-label="Ver servicio de consultoría DevOps, Linux y cloud"
                     class="block h-48 relative overflow-hidden border-b border-slate-200/50 dark:border-slate-800/60 bg-slate-100 dark:bg-slate-900">
                     <img src="/img/proyecto_cloud_devops.svg" alt="Esquema de arquitectura, operación y optimización cloud"
-                        loading="lazy" decoding="async"
+                        width="800" height="450" loading="lazy" decoding="async"
                         class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
                     <span
                         class="absolute bottom-3.5 left-4 bg-teal-500/95 text-slate-950 px-2.5 py-1 rounded-md text-[11px] uppercase tracking-wider font-bold shadow-sm">Consultoría</span>
@@ -161,7 +164,7 @@
                 <a href="/servicios/consultoria-devops-cloud/"
                     class="text-xs font-semibold text-teal-600 dark:text-teal-400 hover:text-teal-500 inline-flex items-center gap-1 transition-colors">
                     Cómo trabajo
-                    <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+                    {{- partial "icon.html" (dict "name" "arrow_forward" "class" "text-sm") -}}
                 </a>
             </div>
         </article>
@@ -172,7 +175,15 @@
                 <a href="https://compascomunicacion.es/" target="_blank" rel="noopener noreferrer"
                     aria-label="Abrir compascomunicacion.es en una pestaña nueva"
                     class="block h-48 relative overflow-hidden border-b border-slate-200/50 dark:border-slate-800/60 bg-slate-100 dark:bg-slate-900">
-                    <img src="/img/proyecto_compas.webp" alt="Captura de la web de Compás Comunicación"
+                    {{- $compas := resources.Get "img/proyecto_compas.webp" -}}
+                    {{- $compas360 := $compas.Resize "360x webp q78" -}}
+                    {{- $compas540 := $compas.Resize "540x webp q78" -}}
+                    {{- $compas720 := $compas.Resize "720x webp q78" -}}
+                    <img src="{{ $compas540.RelPermalink }}"
+                        srcset="{{ $compas360.RelPermalink }} 360w, {{ $compas540.RelPermalink }} 540w, {{ $compas720.RelPermalink }} 720w"
+                        sizes="(min-width: 1140px) 342px, (min-width: 768px) calc((100vw - 112px) / 3), calc(100vw - 48px)"
+                        width="{{ $compas540.Width }}" height="{{ $compas540.Height }}"
+                        alt="Captura de la web de Compás Comunicación"
                         loading="lazy" decoding="async"
                         class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500">
                     <div
@@ -205,7 +216,7 @@
                 <a href="https://compascomunicacion.es/" target="_blank" rel="noopener noreferrer"
                     class="text-xs font-semibold text-teal-600 dark:text-teal-400 hover:text-teal-500 inline-flex items-center gap-1 transition-colors">
                     Visitar web
-                    <span class="material-symbols-outlined text-sm" aria-hidden="true">open_in_new</span>
+                    {{- partial "icon.html" (dict "name" "open_in_new" "class" "text-sm") -}}
                 </a>
             </div>
         </article>
@@ -215,7 +226,15 @@
             <div>
                 <div
                     class="h-48 relative overflow-hidden border-b border-slate-200/50 dark:border-slate-800/60 bg-slate-100 dark:bg-slate-900">
-                    <img src="/img/proyecto_campus.webp" alt="Captura del catálogo interno de la plataforma LMS en Go"
+                    {{- $campus := resources.Get "img/proyecto_campus.webp" -}}
+                    {{- $campus360 := $campus.Resize "360x webp q78" -}}
+                    {{- $campus540 := $campus.Resize "540x webp q78" -}}
+                    {{- $campus720 := $campus.Resize "720x webp q78" -}}
+                    <img src="{{ $campus540.RelPermalink }}"
+                        srcset="{{ $campus360.RelPermalink }} 360w, {{ $campus540.RelPermalink }} 540w, {{ $campus720.RelPermalink }} 720w"
+                        sizes="(min-width: 1140px) 342px, (min-width: 768px) calc((100vw - 112px) / 3), calc(100vw - 48px)"
+                        width="{{ $campus540.Width }}" height="{{ $campus540.Height }}"
+                        alt="Captura del catálogo interno de la plataforma LMS en Go"
                         loading="lazy" decoding="async"
                         class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500">
                     <div
@@ -271,7 +290,7 @@
                 <div class="flex items-center gap-3 mb-6">
                     <div
                         class="w-12 h-12 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500 shrink-0">
-                        <span class="material-symbols-outlined text-3xl" aria-hidden="true">cloud</span>
+                        {{- partial "icon.html" (dict "name" "cloud" "class" "text-3xl") -}}
                     </div>
                     <div>
                         <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-100">
@@ -299,7 +318,7 @@
                 <div class="flex items-center gap-3 mb-6">
                     <div
                         class="w-12 h-12 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500 shrink-0">
-                        <span class="material-symbols-outlined text-3xl" aria-hidden="true">dns</span>
+                        {{- partial "icon.html" (dict "name" "dns" "class" "text-3xl") -}}
                     </div>
                     <div>
                         <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-100">Orquestación
@@ -327,7 +346,7 @@
                 <div class="flex items-center gap-3 mb-6">
                     <div
                         class="w-12 h-12 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500 shrink-0">
-                        <span class="material-symbols-outlined text-3xl" aria-hidden="true">terminal</span>
+                        {{- partial "icon.html" (dict "name" "terminal" "class" "text-3xl") -}}
                     </div>
                     <div>
                         <h3 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-100">Sistemas y
@@ -356,7 +375,7 @@
             class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-6 md:p-7 rounded-2xl glow-card hover:border-teal-500/40 flex gap-4 items-start transition-all duration-300">
             <div
                 class="w-10 h-10 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500 shrink-0 mt-0.5">
-                <span class="material-symbols-outlined text-2xl" aria-hidden="true">architecture</span>
+                {{- partial "icon.html" (dict "name" "architecture" "class" "text-2xl") -}}
             </div>
             <div>
                 <h4 class="font-serif text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">Criterio de producción</h4>
@@ -370,7 +389,7 @@
             class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-6 md:p-7 rounded-2xl glow-card hover:border-teal-500/40 flex gap-4 items-start transition-all duration-300">
             <div
                 class="w-10 h-10 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500 shrink-0 mt-0.5">
-                <span class="material-symbols-outlined text-2xl" aria-hidden="true">co_present</span>
+                {{- partial "icon.html" (dict "name" "co_present" "class" "text-2xl") -}}
             </div>
             <div>
                 <h4 class="font-serif text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">Docencia y mentoría IT</h4>
@@ -384,7 +403,7 @@
             class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 p-6 md:p-7 rounded-2xl glow-card hover:border-teal-500/40 flex gap-4 items-start transition-all duration-300">
             <div
                 class="w-10 h-10 rounded-xl bg-teal-500/10 dark:bg-teal-500/5 flex items-center justify-center text-teal-500 shrink-0 mt-0.5">
-                <span class="material-symbols-outlined text-2xl" aria-hidden="true">translate</span>
+                {{- partial "icon.html" (dict "name" "translate" "class" "text-2xl") -}}
             </div>
             <div>
                 <h4 class="font-serif text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">Idiomas y remoto</h4>
@@ -504,7 +523,7 @@
             <div>
                 {{- with $post.Params.image }}
                 <div class="h-52 relative overflow-hidden">
-                    <img src="{{ . }}" alt="{{ $post.Params.imageAlt | default $post.Title }}" loading="lazy" decoding="async"
+                    <img src="{{ . }}" alt="{{ $post.Params.imageAlt | default $post.Title }}" width="800" height="450" loading="lazy" decoding="async"
                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     {{- with $post.Params.category }}
                     <div class="absolute bottom-4 left-4 bg-teal-500/95 text-slate-950 px-3 py-1 rounded-md text-xs uppercase tracking-wider font-bold">
@@ -514,7 +533,7 @@
                 {{- end }}
                 <div class="p-8">
                     <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 mb-3">
-                        <span class="material-symbols-outlined text-sm" aria-hidden="true">schedule</span>
+                        {{- partial "icon.html" (dict "name" "schedule" "class" "text-sm") -}}
                         <span>{{ .Params.readingTime | default (printf "%d min de lectura" .ReadingTime) }}</span>
                         <span>•</span>
                         <span>{{ partial "date-es.html" (dict "date" .Date "format" "short") }}</span>
@@ -535,7 +554,7 @@
                     {{- end }}
                 </div>
                 <span class="text-xs font-semibold text-teal-600 dark:text-teal-400 group-hover:translate-x-1 transition-transform flex items-center gap-1 z-20 shrink-0">
-                    Leer artículo <span class="material-symbols-outlined text-xs" aria-hidden="true">arrow_forward</span>
+                    Leer artículo {{- partial "icon.html" (dict "name" "arrow_forward" "class" "text-xs") -}}
                 </span>
             </div>
         </article>
@@ -546,7 +565,7 @@
         <a href="/blog/"
             class="inline-flex items-center gap-2 px-6 py-3 bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm rounded-xl hover:brightness-105 transition-all">
             Ver todos los artículos
-            <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            {{- partial "icon.html" (dict "name" "arrow_forward" "class" "text-base") -}}
         </a>
     </div>
 </section>

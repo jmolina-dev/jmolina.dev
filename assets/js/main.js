@@ -9,29 +9,15 @@ document.addEventListener('DOMContentLoaded', () => {
 // Setup Dark/Light mode theme toggling
 function setupTheme() {
     const themeToggleBtn = document.getElementById('theme-toggle');
-    const themeIcon = document.getElementById('theme-toggle-icon');
-    if (!themeToggleBtn || !themeIcon) return;
-
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-        document.documentElement.classList.add('dark');
-        themeIcon.textContent = 'light_mode';
-    } else {
-        document.documentElement.classList.remove('dark');
-        themeIcon.textContent = 'dark_mode';
-    }
+    if (!themeToggleBtn) return;
 
     themeToggleBtn.addEventListener('click', () => {
         if (document.documentElement.classList.contains('dark')) {
             document.documentElement.classList.remove('dark');
             localStorage.setItem('theme', 'light');
-            themeIcon.textContent = 'dark_mode';
         } else {
             document.documentElement.classList.add('dark');
             localStorage.setItem('theme', 'dark');
-            themeIcon.textContent = 'light_mode';
         }
     });
 }
@@ -78,12 +64,12 @@ function setupTimelineScrollAnimation() {
         rootMargin: '0px 0px -50px 0px'
     };
 
-    const observer = new IntersectionObserver((entries, observer) => {
+    const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.remove('opacity-0', 'translate-y-8');
                 entry.target.classList.add('opacity-100', 'translate-y-0');
-                observer.unobserve(entry.target);
+                obs.unobserve(entry.target);
             }
         });
     }, observerOptions);
@@ -102,14 +88,17 @@ function copyToClipboard(button) {
     if (!codeElement) return;
     const text = codeElement.textContent;
     navigator.clipboard.writeText(text).then(() => {
-        const span = button.querySelector('span:not(.material-symbols-outlined)');
-        const icon = button.querySelector('.material-symbols-outlined');
-        if (span) span.textContent = 'Copiado';
-        if (icon) icon.textContent = 'done';
+        const label = button.querySelector('.copy-label');
+        const copyIcon = button.querySelector('.icon-copy');
+        const doneIcon = button.querySelector('.icon-done');
+        if (label) label.textContent = 'Copiado';
+        if (copyIcon) copyIcon.classList.add('hidden');
+        if (doneIcon) doneIcon.classList.remove('hidden');
         button.classList.add('bg-teal-600', 'text-white');
         setTimeout(() => {
-            if (span) span.textContent = 'Copiar';
-            if (icon) icon.textContent = 'content_copy';
+            if (label) label.textContent = 'Copiar';
+            if (copyIcon) copyIcon.classList.remove('hidden');
+            if (doneIcon) doneIcon.classList.add('hidden');
             button.classList.remove('bg-teal-600', 'text-white');
         }, 2000);
     });
