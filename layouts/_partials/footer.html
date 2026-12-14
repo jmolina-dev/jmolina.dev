@@ -1,0 +1,19 @@
+<footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-12">
+    <div class="max-w-maxwidth mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+        <p class="text-sm text-slate-600 dark:text-slate-400">&copy; {{ now.Year }} Juanjo Molina. Todos los derechos reservados.</p>
+        <div class="flex flex-wrap justify-center gap-6 text-sm">
+            <a href="/servicios/"
+                class="text-slate-600 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors">Servicios</a>
+            <a href="/blog/"
+                class="text-slate-600 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors">Blog</a>
+            <a href="/privacidad/"
+                class="text-slate-600 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors">Política de privacidad</a>
+            <a href="/blog/index.xml"
+                class="text-slate-600 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors">RSS</a>
+            <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener noreferrer"
+                class="text-slate-600 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors">GitHub</a>
+            <a href="{{ .Site.Params.linkedin }}" target="_blank" rel="noopener noreferrer"
+                class="text-slate-600 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors">LinkedIn</a>
+        </div>
+    </div>
+</footer>

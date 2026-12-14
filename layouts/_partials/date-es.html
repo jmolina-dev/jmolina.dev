@@ -1,0 +1,10 @@
+{{- $date := .date -}}
+{{- $format := .format | default "long" -}}
+{{- $monthsLong := slice "" "enero" "febrero" "marzo" "abril" "mayo" "junio" "julio" "agosto" "septiembre" "octubre" "noviembre" "diciembre" -}}
+{{- $monthsShort := slice "" "Ene" "Feb" "Mar" "Abr" "May" "Jun" "Jul" "Ago" "Sep" "Oct" "Nov" "Dic" -}}
+{{- $m := int ($date.Format "1") -}}
+{{- if eq $format "short" -}}
+  {{- printf "%d %s %d" $date.Day (index $monthsShort $m) $date.Year -}}
+{{- else -}}
+  {{- printf "%d de %s de %d" $date.Day (index $monthsLong $m) $date.Year -}}
+{{- end -}}

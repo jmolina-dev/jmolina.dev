@@ -1,0 +1,69 @@
+{{ define "main_class" }}pt-24 pb-16{{ end }}
+{{ define "main" }}
+<section class="max-w-5xl mx-auto px-6 py-12">
+    <nav class="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400 mb-6" aria-label="Ruta de navegación">
+        <a href="/" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Inicio</a>
+        <span class="material-symbols-outlined text-xs" aria-hidden="true">chevron_right</span>
+        <span class="text-slate-800 dark:text-slate-200 font-bold">Blog</span>
+    </nav>
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+            <span class="px-4 py-1.5 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 font-semibold text-xs uppercase tracking-wider mb-4 inline-block">Publicaciones</span>
+            <h1 class="font-serif text-4xl md:text-5xl font-bold text-slate-800 dark:text-slate-100 mb-4">{{ .Title }}</h1>
+            <p class="text-slate-700 dark:text-slate-300 max-w-2xl leading-relaxed">{{ .Description }}</p>
+        </div>
+        <a href="/blog/index.xml"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 text-xs font-semibold transition-colors shrink-0 self-start md:self-auto">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">rss_feed</span> Suscribirse por RSS
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {{- range .RegularPages.ByDate.Reverse }}
+        {{- $post := . }}
+        <article
+            class="relative bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 rounded-2xl overflow-hidden glow-card flex flex-col justify-between group transition-all duration-300 hover:scale-[1.01] hover:border-teal-500/40">
+            <a href="{{ $post.RelPermalink }}" class="absolute inset-0 z-10" aria-label="Leer artículo: {{ $post.Title }}"></a>
+            <div>
+                {{- with $post.Params.image }}
+                <div class="h-52 relative overflow-hidden">
+                    <img src="{{ . }}" alt="{{ $post.Params.imageAlt | default $post.Title }}" loading="lazy" decoding="async"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    {{- with $post.Params.category }}
+                    <div class="absolute bottom-4 left-4 bg-teal-500/95 text-slate-950 px-3 py-1 rounded-md text-xs uppercase tracking-wider font-bold">
+                        {{ . }}</div>
+                    {{- end }}
+                </div>
+                {{- end }}
+                <div class="p-8">
+                    <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 mb-3">
+                        <span class="material-symbols-outlined text-sm" aria-hidden="true">schedule</span>
+                        <span>{{ .Params.readingTime | default (printf "%d min de lectura" .ReadingTime) }}</span>
+                        <span>•</span>
+                        <span>{{ partial "date-es.html" (dict "date" .Date "format" "short") }}</span>
+                    </div>
+                    <h2
+                        class="font-serif text-xl font-bold mb-3 text-slate-800 dark:text-slate-100 group-hover:text-teal-500 dark:group-hover:text-teal-400 transition-colors">
+                        {{ .Title }}
+                    </h2>
+                    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-6">
+                        {{ .Params.cardSummary | default .Description }}
+                    </p>
+                </div>
+            </div>
+            <div class="p-8 pt-0 flex justify-between items-center border-t border-slate-200/30 dark:border-slate-800/20 mt-auto">
+                <div class="flex flex-wrap gap-2">
+                    {{- range .Params.tags }}
+                    <span class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded text-[10px] font-semibold">{{ . }}</span>
+                    {{- end }}
+                </div>
+                <span class="text-xs font-semibold text-teal-600 dark:text-teal-400 group-hover:translate-x-1 transition-transform flex items-center gap-1 z-20 shrink-0">
+                    Leer artículo <span class="material-symbols-outlined text-xs" aria-hidden="true">arrow_forward</span>
+                </span>
+            </div>
+        </article>
+        {{- end }}
+    </div>
+</section>
+{{ end }}

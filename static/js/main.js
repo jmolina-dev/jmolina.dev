@@ -12,7 +12,6 @@ function setupTheme() {
     const themeIcon = document.getElementById('theme-toggle-icon');
     if (!themeToggleBtn || !themeIcon) return;
 
-    // Check system preference or localStorage
     const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
@@ -24,7 +23,6 @@ function setupTheme() {
         themeIcon.textContent = 'dark_mode';
     }
 
-    // Toggle theme action
     themeToggleBtn.addEventListener('click', () => {
         if (document.documentElement.classList.contains('dark')) {
             document.documentElement.classList.remove('dark');
@@ -69,10 +67,11 @@ function setupMobileMenu() {
     });
 }
 
-// Fade in elements or highlight timeline elements when in viewport
+// Fade in timeline cards when scrolling into viewport
 function setupTimelineScrollAnimation() {
     const cards = document.querySelectorAll('.timeline-card');
-    
+    if (!cards.length) return;
+
     const observerOptions = {
         root: null,
         threshold: 0.15,
@@ -90,8 +89,28 @@ function setupTimelineScrollAnimation() {
     }, observerOptions);
 
     cards.forEach(card => {
-        // Prepare card initial states for transition
         card.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-500', 'ease-out');
         observer.observe(card);
+    });
+}
+
+// Copy code block text to clipboard
+function copyToClipboard(button) {
+    const container = button.closest('.code-block');
+    if (!container) return;
+    const codeElement = container.querySelector('code');
+    if (!codeElement) return;
+    const text = codeElement.textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const span = button.querySelector('span:not(.material-symbols-outlined)');
+        const icon = button.querySelector('.material-symbols-outlined');
+        if (span) span.textContent = 'Copiado';
+        if (icon) icon.textContent = 'done';
+        button.classList.add('bg-teal-600', 'text-white');
+        setTimeout(() => {
+            if (span) span.textContent = 'Copiar';
+            if (icon) icon.textContent = 'content_copy';
+            button.classList.remove('bg-teal-600', 'text-white');
+        }, 2000);
     });
 }

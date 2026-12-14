@@ -1,0 +1,16 @@
+{{ define "main_class" }}pt-24 pb-16{{ end }}
+{{ define "main" }}
+<section class="max-w-maxwidth mx-auto px-6 py-12">
+    <h1 class="font-serif text-4xl font-bold mb-6 text-slate-800 dark:text-slate-100">{{ .Title }}</h1>
+    <div class="space-y-4">
+        {{- range .Pages }}
+        <a href="{{ .RelPermalink }}" class="block p-6 rounded-2xl bg-white/40 dark:bg-slate-900/40 border border-slate-200/50 dark:border-slate-800/50 hover:border-teal-500/40 transition-all">
+            <h2 class="font-serif text-xl font-bold text-slate-800 dark:text-slate-100">{{ .Title }}</h2>
+            {{- with .Description }}
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">{{ . }}</p>
+            {{- end }}
+        </a>
+        {{- end }}
+    </div>
+</section>
+{{ end }}

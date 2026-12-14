@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+
+<head>
+    {{- partial "head.html" . -}}
+</head>
+
+<body
+    class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-teal-500 selection:text-white">
+
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-[-10]">
+        <div
+            class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-teal-500/10 dark:bg-teal-500/5 blur-[120px] animate-blob-float-1">
+        </div>
+        <div
+            class="absolute bottom-[-10%] right-[-10%] w-[45vw] h-[45vw] rounded-full bg-cyan-500/10 dark:bg-cyan-500/5 blur-[120px] animate-blob-float-2">
+        </div>
+    </div>
+
+    {{- partial "header.html" . -}}
+    {{- partial "mobile-menu.html" . -}}
+
+    <main class="flex-grow {{ block "main_class" . }}pt-16{{ end }}">
+        {{- block "main" . -}}{{- end -}}
+    </main>
+
+    {{- partial "footer.html" . -}}
+
+</body>
+
+</html>

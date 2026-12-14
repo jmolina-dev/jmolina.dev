@@ -1,0 +1,40 @@
+baseURL = "https://jmolina.dev/"
+locale = "es"
+defaultContentLanguage = "es"
+title = "Juanjo Molina | Consultor DevOps, SRE, Linux y Cloud"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[outputs]
+  home = ["HTML"]
+  section = ["HTML"]
+  page = ["HTML"]
+
+[build]
+  writeStats = true
+
+[sitemap]
+  changeFreq = "monthly"
+  priority = 0.7
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+  [markup.highlight]
+    codeFences = true
+    noClasses = false
+    guessSyntax = false
+
+[params]
+  author = "Juan José Molina"
+  shortAuthor = "Juanjo Molina"
+  description = "Juanjo Molina, consultor DevOps, SRE y sistemas Linux con más de 7 años de experiencia. Infraestructura cloud y bare-metal, Kubernetes, Docker, Go y formación técnica en español e inglés."
+  ogImage = "/img/og-default.png"
+  github = "https://github.com/jmolina-dev"
+  linkedin = "https://www.linkedin.com/in/jmolinaperez"
+  web3formsKey = "f1104e43-9fe4-4ba9-afee-6e7ce58edc8f"

@@ -1,0 +1,67 @@
+<section id="contacto"
+    class="py-24 max-w-maxwidth mx-auto px-6 border-t border-slate-200/50 dark:border-slate-800/50">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div>
+            <span
+                class="px-4 py-1.5 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 font-semibold text-xs uppercase tracking-wider mb-6 inline-block">Contacto</span>
+            <h2 class="font-serif text-4xl font-bold mb-6">{{ .heading | default "¿Hablamos?" }}</h2>
+            <p class="text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
+                {{ .text | default "Si buscas apoyo DevOps/SRE en tu infraestructura, quieres automatizar despliegues, organizar formación práctica para el equipo o solicitar mi CV actualizado, escríbeme y te respondo en menos de 24 horas." }}
+            </p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                Para darte una respuesta útil desde el primer correo, ayuda indicar brevemente vuestro stack actual, qué problema queréis resolver y el plazo aproximado.
+            </p>
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-teal-500" aria-hidden="true">forum</span>
+                    <span class="text-slate-700 dark:text-slate-300">Respuesta directa por correo en menos de 24 h laborables.</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-teal-500" aria-hidden="true">pin_drop</span>
+                    <span class="text-slate-700 dark:text-slate-300">España · 100% en remoto (español e inglés)</span>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 rounded-2xl shadow-sm">
+            <form class="space-y-6" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="{{ .site.Params.web3formsKey }}">
+                {{- with .subject }}
+                <input type="hidden" name="subject" value="{{ . }}">
+                {{- end }}
+                <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+                <div>
+                    <label for="name"
+                        class="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">Nombre</label>
+                    <input type="text" id="name" name="name" required
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-slate-800 dark:text-slate-200 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-all">
+                </div>
+                <div>
+                    <label for="email"
+                        class="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">Correo electrónico</label>
+                    <input type="email" id="email" name="email" required
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-slate-800 dark:text-slate-200 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-all">
+                </div>
+                <div>
+                    <label for="message"
+                        class="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">Mensaje</label>
+                    <textarea id="message" name="message" rows="4" required placeholder="Stack actual, objetivo o consulta..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-slate-800 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-all"></textarea>
+                </div>
+                <div class="flex items-start gap-3">
+                    <input type="checkbox" id="privacy" name="privacy" required
+                        class="mt-1 h-4 w-4 rounded border-slate-300 dark:border-slate-700 accent-teal-600 text-teal-600 focus:ring-teal-500 bg-transparent">
+                    <label for="privacy" class="text-xs text-slate-600 dark:text-slate-400">
+                        Acepto la <a href="/privacidad/" target="_blank"
+                            class="text-teal-600 dark:text-teal-400 underline hover:text-teal-500">política de privacidad</a>. Mis datos serán tratados exclusivamente para responder a esta consulta.
+                    </label>
+                </div>
+                <button type="submit"
+                    class="w-full py-4 bg-teal-600 text-white font-semibold rounded-xl hover:bg-teal-500 transition-all shadow-lg shadow-teal-500/20">
+                    Enviar mensaje
+                </button>
+            </form>
+        </div>
+    </div>
+</section>

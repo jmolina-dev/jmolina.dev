@@ -5,3 +5,7 @@
 *.njsproj
 *.sln
 *.swp
+public/
+resources/
+hugo_stats.json
+.hugo_build.lock

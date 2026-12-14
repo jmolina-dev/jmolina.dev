@@ -15,6 +15,9 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+env:
+  HUGO_VERSION: "0.172.2"
+
 jobs:
   deploy:
     environment:
@@ -30,22 +33,18 @@ jobs:
         with:
           node-version: 24
 
-      - name: Optimize Assets and Compile CSS
+      - name: Install Hugo Extended
         run: |
-          printf "@tailwind base;\n@tailwind components;\n@tailwind utilities;\n\n" > input.css
-          cat css/style.css >> input.css
+          curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz" -o /tmp/hugo.tar.gz
+          tar -xzf /tmp/hugo.tar.gz -C /tmp hugo
+          sudo mv /tmp/hugo /usr/local/bin/hugo
+          rm -f /tmp/hugo.tar.gz
+          hugo version
 
-          npx tailwindcss@3 -i input.css -o css/style.css --minify
-          rm input.css
-
-          sed -i '/cdn.tailwindcss.com/d' index.html privacidad.html blog/*.html
-          sed -i '/js\/tailwind-config.js/d' index.html privacidad.html blog/*.html
-
-          mkdir -p _site
-          cp index.html privacidad.html robots.txt sitemap.xml favicon.ico favicon.svg apple-touch-icon.png _site/
-          cp -r blog css img _site/
-          mkdir -p _site/js
-          cp js/main.js _site/js/
+      - name: Build Site and Compile Tailwind CSS
+        run: |
+          hugo --gc --minify
+          npx --yes tailwindcss@3 -i assets/css/main.css -o public/css/style.css --minify
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -53,7 +52,7 @@ jobs:
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '_site'
+          path: 'public'
 
       - name: Deploy to GitHub Pages
         id: deployment

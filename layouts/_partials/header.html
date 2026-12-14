@@ -1,0 +1,35 @@
+{{- $isServicios := eq .Section "servicios" -}}
+{{- $isBlog := eq .Section "blog" -}}
+<header class="fixed top-0 w-full z-50 glass-effect border-b border-slate-200/55 dark:border-slate-800/40">
+    <div class="max-w-maxwidth mx-auto px-6 h-16 flex justify-between items-center">
+        <a href="{{ if .IsHome }}#hero{{ else }}/{{ end }}" class="font-serif text-xl font-bold text-gradient-primary">jmolina.dev</a>
+
+        <nav class="hidden md:flex items-center gap-6">
+            <a href="/servicios/"
+                class="text-sm font-semibold {{ if $isServicios }}text-primary dark:text-primary-dark{{ else }}text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark{{ end }} transition-colors">Servicios</a>
+            <a href="/#proyectos"
+                class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Proyectos</a>
+            <a href="/#habilidades"
+                class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Stack</a>
+            <a href="/#trayectoria"
+                class="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark transition-colors">Trayectoria</a>
+            <a href="/blog/"
+                class="text-sm font-semibold {{ if $isBlog }}text-primary dark:text-primary-dark{{ else }}text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark{{ end }} transition-colors">Blog</a>
+            <a href="/#contacto"
+                class="px-4 py-1.5 bg-teal-600/10 text-teal-600 dark:text-teal-400 dark:bg-teal-500/10 hover:bg-teal-600 hover:text-white dark:hover:bg-teal-500 dark:hover:text-slate-950 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">mail</span> Contactar
+            </a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+            <button id="theme-toggle" type="button" aria-label="Cambiar tema claro u oscuro"
+                class="p-2 rounded-lg text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary-dark hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all">
+                <span id="theme-toggle-icon" class="material-symbols-outlined text-2xl" aria-hidden="true">light_mode</span>
+            </button>
+            <button id="menu-burger" type="button" aria-label="Abrir menú de navegación"
+                class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">menu</span>
+            </button>
+        </div>
+    </div>
+</header>

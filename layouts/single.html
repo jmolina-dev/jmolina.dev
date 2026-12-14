@@ -1,0 +1,22 @@
+{{ define "main_class" }}pt-24 pb-16{{ end }}
+{{ define "main" }}
+<article class="max-w-3xl mx-auto px-6 py-12">
+    <h1 class="font-serif text-4xl font-bold mb-4 text-slate-900 dark:text-white border-b border-slate-200/50 dark:border-slate-800/50 pb-4">
+        {{ .Title }}
+    </h1>
+    {{- with .Params.updatedText }}
+    <p class="text-xs text-slate-500 dark:text-slate-400 mb-8">{{ . }}</p>
+    {{- end }}
+
+    <div class="article-content space-y-6">
+        {{ .Content }}
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-200/50 dark:border-slate-800/50">
+        <a href="/"
+            class="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-xs rounded-xl hover:brightness-105 transition-all">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span> Volver al inicio
+        </a>
+    </div>
+</article>
+{{ end }}
